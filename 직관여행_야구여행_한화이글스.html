@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>고처사 직관여행 — 야구 · 한화이글스 편</title>
+<style>
+  :root{
+    --orange-deep:#8A3A0E;
+    --orange:#D9541F;
+    --orange-light:#F2895B;
+    --navy:#1C2B4A;
+    --ink:#1E1712;
+    --paper:#FBF6F2;
+    --card:#FFFFFF;
+    --line:#EDDCCF;
+    --muted:#8A7264;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Pretendard','Noto Sans KR',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.7;
+  }
+  .cover{
+    background:linear-gradient(160deg, var(--orange-deep), var(--orange) 60%, var(--orange-light));
+    color:#fff;
+    padding:64px 24px 48px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .cover::after{
+    content:"";
+    position:absolute; inset:0;
+    background:repeating-linear-gradient(115deg, rgba(28,43,74,0.08) 0 2px, transparent 2px 40px);
+    pointer-events:none;
+  }
+  .cover-eyebrow{
+    font-size:13px; letter-spacing:4px; color:var(--navy); font-weight:800;
+    margin-bottom:14px; position:relative;
+  }
+  .cover h1{
+    font-size:34px; font-weight:800; margin-bottom:10px; position:relative;
+  }
+  .cover-sub{
+    font-size:15px; color:#FCEAE0; margin-bottom:28px; position:relative;
+  }
+  .cover-meta{
+    display:flex; justify-content:center; gap:10px; flex-wrap:wrap; position:relative;
+  }
+  .cover-meta-item{
+    background:rgba(255,255,255,0.15);
+    border:1px solid rgba(28,43,74,0.4);
+    border-radius:20px;
+    padding:7px 16px;
+    font-size:13px;
+  }
+  .legend{
+    background:var(--card);
+    padding:16px 20px;
+    display:flex; gap:10px; flex-wrap:wrap; justify-content:center;
+    border-bottom:1px solid var(--line);
+    font-size:12px;
+  }
+  .legend-item{display:flex; align-items:center; gap:6px; color:var(--muted);}
+  .legend-dot{width:10px; height:10px; border-radius:3px; display:inline-block;}
+  .dot-fact{background:#8A3A0E;}
+  .dot-lore{background:#F2895B;}
+
+  .course-intro{padding:28px 20px; background:var(--card); border-bottom:8px solid var(--paper);}
+  .course-intro-inner{max-width:720px; margin:0 auto;}
+  .intro-message{
+    font-size:17px; font-weight:700; color:var(--orange-deep);
+    padding-left:14px; border-left:4px solid var(--navy);
+    margin-bottom:16px;
+  }
+  .intro-desc{font-size:14px; color:var(--ink); opacity:0.85;}
+
+  .tabs{
+    display:flex; position:sticky; top:0; z-index:50;
+    background:var(--card); border-bottom:2px solid var(--line);
+  }
+  .tab-btn{
+    flex:1; padding:14px; text-align:center; font-size:15px; font-weight:700;
+    color:var(--muted); background:none; border:none; cursor:pointer;
+    border-bottom:3px solid transparent;
+  }
+  .tab-btn.active{color:var(--orange-deep); border-bottom:3px solid var(--navy);}
+
+  .tab-panel{display:none; padding:20px; max-width:720px; margin:0 auto;}
+  .tab-panel.active{display:block;}
+
+  .notice-box{
+    background:#FFF0E0; border:1px solid var(--orange-light); border-radius:10px;
+    padding:14px 16px; font-size:13px; margin-bottom:20px; color:#7A3A0E;
+  }
+  .notice-box b{color:#8A3A0E;}
+
+  .sch-block{margin-bottom:6px;}
+  .sch-time{
+    font-size:13px; font-weight:800; color:#fff;
+    background:var(--orange-deep); display:inline-block;
+    padding:4px 12px; border-radius:14px; margin-bottom:8px;
+  }
+  .sch-body{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:18px; margin-bottom:22px; position:relative;
+  }
+  .sch-body::before{
+    content:""; position:absolute; left:-1px; top:0; bottom:0; width:4px;
+    background:var(--orange-light); border-radius:4px 0 0 4px;
+  }
+  .sch-place{font-size:18px; font-weight:800; color:var(--orange-deep); margin-bottom:6px;}
+  .sch-lead{font-size:13.5px; color:var(--muted); margin-bottom:14px;}
+
+  .btn-row{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:4px;}
+  .info-btn{
+    font-size:12.5px; font-weight:600; padding:7px 12px;
+    border-radius:8px; border:1px solid var(--line); background:var(--paper);
+    color:var(--orange-deep); cursor:pointer;
+  }
+  .info-btn.open{background:var(--orange-deep); color:#fff; border-color:var(--orange-deep);}
+  .info-body{
+    display:none; font-size:13.5px; padding:12px 4px 4px; color:var(--ink);
+  }
+  .info-body.open{display:block;}
+  .tip-box{
+    background:#FBEFE6; border-left:3px solid var(--orange-light);
+    padding:10px 12px; font-size:12.5px; border-radius:6px; margin-bottom:10px; color:var(--orange-deep);
+  }
+
+  .cost-table{
+    width:100%; border-collapse:collapse; margin:20px 0; font-size:13px;
+    background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden;
+  }
+  .cost-table th{background:var(--orange-deep); color:#fff; padding:10px; text-align:left;}
+  .cost-table td{padding:10px; border-top:1px solid var(--line);}
+
+  .db-item{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    margin-bottom:12px; overflow:hidden;
+  }
+  .db-item-header{
+    padding:14px 16px; font-size:14.5px; font-weight:700; color:var(--orange-deep);
+    cursor:pointer; display:flex; justify-content:space-between; align-items:center;
+  }
+  .db-item-header:after{content:"+"; color:var(--navy); font-size:18px;}
+  .db-item-header.open:after{content:"−";}
+  .db-item-body{display:none; padding:0 16px 16px;}
+  .db-item-body.open{display:block;}
+  .src-row{display:flex; gap:10px; margin-bottom:10px; align-items:flex-start;}
+  .src-tag{
+    flex-shrink:0; font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px;
+    color:#fff; white-space:nowrap; margin-top:2px;
+  }
+  .src-tag.fact{background:#8A3A0E;}
+  .src-tag.lore{background:#F2895B;}
+  .src-row p{font-size:13px; color:var(--ink);}
+
+  h2.section-h{font-size:16px; color:var(--orange-deep); margin:22px 0 12px; font-weight:800;}
+
+  .lunch-options{display:flex; flex-direction:column; gap:14px;}
+  .lunch-option{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:14px 16px;}
+  .lunch-name{font-size:15px; font-weight:800; color:var(--orange-deep); margin-bottom:4px;}
+  .lunch-food{font-size:12.5px; font-weight:700; color:var(--navy); background:rgba(242,137,91,0.12); display:inline-block; padding:3px 10px; border-radius:12px; margin-bottom:8px;}
+  .lunch-desc{font-size:13px; color:var(--ink); opacity:0.9;}
+  .lunch-note{font-size:12.5px; color:var(--muted); margin-top:10px; padding-top:10px; border-top:1px dashed var(--line);}
+
+  .hook-box{background:var(--ink); color:#fff; padding:22px 20px; text-align:center;}
+  .hook-eyebrow{font-size:12px; color:var(--navy); font-weight:800; letter-spacing:2px; margin-bottom:8px;}
+  .hook-line{font-size:16px; font-weight:700; line-height:1.6;}
+  .hook-sub{font-size:12.5px; color:#F0D5C5; margin-top:8px;}
+  .runtime-bar{display:flex; justify-content:center; gap:16px; background:var(--paper); padding:10px; font-size:12px; color:var(--muted); border-bottom:1px solid var(--line);}
+  .cta-box{background:var(--card); border:2px dashed var(--orange-light); border-radius:12px; padding:18px; margin-top:24px; font-size:13.5px; color:var(--ink);}
+  .cta-box b{color:var(--orange-deep);}
+  .priority{display:inline-block; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:5px; margin-right:6px; vertical-align:middle;}
+  .priority.must{background:#C0392B; color:#fff;}
+  .priority.nice{background:#1C2B4A; color:#fff;}
+  .priority.bg{background:#EDDCCF; color:#8A3A0E;}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-eyebrow">고처사 직관여행 시리즈 · 야구 편</div>
+  <h1>한화 이글스 — 노잼도시의 뜨거운 함성</h1>
+  <div class="cover-sub">성심당 튀김소보로 → 몬스터월 8m, 신축구장 볼파크 → 주황빛 응원 → 대전 저녁 골목</div>
+  <div class="cover-meta">
+    <div class="cover-meta-item">📍 대전한화생명볼파크</div>
+    <div class="cover-meta-item">⚾ 한화 이글스 홈경기</div>
+    <div class="cover-meta-item">🕐 경기시작 시각은 스케줄 확인 필요</div>
+    <div class="cover-meta-item">🍶 점심~저녁 코스</div>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><span class="legend-dot dot-fact"></span>정사</div>
+  <div class="legend-item"><span class="legend-dot dot-lore"></span>야사썰</div>
+</div>
+
+<div class="hook-box">
+  <div class="hook-eyebrow">🎬 콜드오픈 (촬영 시작 전 카메라 앞에서 먼저 던질 말)</div>
+  <div class="hook-line">"작년까지 18연패로 최다 연패 타이 기록을 세운 팀이, 올해 19년 만에 한국시리즈에 진출했습니다."</div>
+  <div class="hook-sub">→ 여기서 바로 점심으로 넘어가지 말고, "그 반전의 이야기를 오늘 순서대로 다 풀어보겠습니다" 한 마디를 붙인 뒤 STOP1으로 진입</div>
+</div>
+<div class="runtime-bar">
+  <span>⏱ 예상 총 러닝타임 8~10분</span>
+  <span>점심 2분 · 경기장 3분 · 경기 1분 · 저녁 2~3분</span>
+</div>
+
+<div class="course-intro">
+  <div class="course-intro-inner">
+    <div class="intro-message">"39년 만에 새 둥지를 튼 독수리" — 밥 먹고, 걷고, 야구 보고, 술 한 잔</div>
+    <div class="intro-desc">
+      한화 이글스는 축구와 달리 K리그 시리즈에 없던 종목이지만, 같은 4단계 틀로 짜볼 수 있습니다. 1986년 빙그레 이글스로 창단해 1999년 단 한 번의 한국시리즈 우승을 거둔 이 구단은, 2025년 39년 만에 새 홈구장 대전한화생명볼파크로 이전하며 새 국면을 맞았습니다. 점심은 대전의 자부심 성심당과 칼국수거리에서 시작해, 오후엔 아시아 최초 복층 불펜과 8m "몬스터월"을 갖춘 신축구장을 돌아보고, 야간 경기 관람 후에는 구장 인근 부사동 골목에서 마무리합니다.<br><br>
+      ⚠️ 프로야구는 평일 저녁(보통 18:30)·주말 오후(14:00 또는 17:00) 경기가 혼재하므로, 이 코스의 시간 표기도 "몇 시"가 아니라 "몇 번째 순서"로 구성했습니다. 실제 진행 시에는 KBO 공식 일정 기준으로 앞뒤 일정을 역산해 배치하시면 됩니다.
+    </div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('sch')">📋 일정</button>
+  <button class="tab-btn" onclick="switchTab('db')">🗂 콘텐츠 DB</button>
+</div>
+
+<div id="panel-sch" class="tab-panel active">
+
+  <div class="notice-box">
+    <b>⚠️ 진행 전 확인사항</b><br>
+    · 경기 시작 시각은 KBO 공식 홈페이지에서 라운드 발표 후 확정 — 사전 확정 금지<br>
+    · 신축구장 "대전한화생명볼파크" 명칭을 두고 대전시와 한화 간 갈등이 있었던 사안이라, 안내 시 "볼파크"로 통일해 부르는 것이 무난함<br>
+    · 성심당·칼국수거리와 구장(부사동) 간 정확한 이동거리는 확인되지 않아 차량 이동 기본 전제 필요<br>
+    · <b>우천취소 플랜B</b>: 야구는 우천취소가 축구보다 훨씬 잦음 — 경기 취소 시 STOP1(점심)·STOP2(구장 외관·몬스터월·팬스토어)까지는 그대로 진행 가능, STOP3·4는 다음 방문으로 넘기거나 저녁 상권만 먼저 당겨서 촬영
+  </div>
+
+  <!-- STOP 1 -->
+  <div class="sch-block">
+    <div class="sch-time">STOP 1 · 점심</div>
+    <div class="sch-body">
+      <div class="sch-place">점심 — 대전 특산음식 옵션</div>
+      <div class="sch-lead">전국구 명물 성심당부터, "칼국수 도시" 대전의 국수거리까지</div>
+      <div class="lunch-options">
+        <div class="lunch-option">
+          <div class="lunch-name">🥐 튀김소보로 · 부추빵 · 과일시루 케익</div>
+          <div class="lunch-food">맛집거리: 성심당(본점, 중구 은행동)</div>
+          <div class="lunch-desc">대전역 앞 작은 찐빵집으로 시작해 전국적 명성을 얻은 대전의 자부심. 성심당만을 목적으로 대전을 찾는 여행객이 있을 정도. 카카오맵 데이터 기준 대전 맛집 부동의 1위. ⚠️ 주말 40분 이상 대기 발생 가능 — 평일 이른 시간 방문 권장.</div>
+        </div>
+        <div class="lunch-option">
+          <div class="lunch-name">🍜 칼국수(들깨/멸치육수) · 두부두루치기</div>
+          <div class="lunch-food">맛집거리: 대전 칼국수거리</div>
+          <div class="lunch-desc">대전은 "칼국수 도시"로 불릴 만큼 국수집 밀도가 높음. 오씨칼국수(동구 삼성동, 물총조개 칼국수로 관광객 필수코스화), 신도칼국수(1961년 창업 3대째, 대전역 인근), 대선칼국수 등이 "칼국수 투톱"으로 꼽힘. 두부두루치기는 대전 외 지역에서 보기 드문 향토음식으로, 53년 노포 진로집(대흥동)이 유명.</div>
+        </div>
+      </div>
+      <div class="lunch-note">💡 성심당은 빵집이라 식사로는 부족할 수 있으니, 칼국수거리에서 든든히 먹고 성심당은 디저트·포장용으로 들르는 동선을 추천합니다. ⚠️ 두 곳 모두 구장(중구 부사동)과의 정확한 거리는 확인되지 않았습니다.</div>
+    </div>
+  </div>
+
+  <!-- STOP 2 -->
+  <div class="sch-block">
+    <div class="sch-time">STOP 2 · 오후</div>
+    <div class="sch-body">
+      <div class="sch-place">대전한화생명볼파크 — 경기장의 매력 돌아보기</div>
+      <div class="sch-lead">2025년 개장, 아시아 최초 복층 불펜과 8m "몬스터월"을 갖춘 신축구장</div>
+      <div class="btn-row">
+        <button class="info-btn" onclick="toggleInfo(this)">📍 기본정보</button>
+        <button class="info-btn" onclick="toggleInfo(this)">💬 포인트</button>
+        <button class="info-btn" onclick="toggleInfo(this)">📜 이야기</button>
+        <button class="info-btn" onclick="toggleInfo(this)">🎬 촬영포인트</button>
+      </div>
+      <div class="info-body">
+        중구 부사동 소재, 2025.3.5 개장. 관람석 약 20,007석, 연면적 58,594㎡. 옛 홈구장은 1965년 한밭종합운동장 야구장으로 개장해 2015.3.19부터 명명권 판매로 "대전 한화생명 이글스파크"로 불렸는데, 1군 마지막 시즌(2024) 기준 KBO 1군 구장 중 가장 수용 인원이 적었습니다(고척돔 제외 유일하게 15,000명 미만).
+      </div>
+      <div class="info-body">이 구장은 "39년 만의 새 둥지"라는 각도로 풀면 좋습니다. 기존 이글스파크가 KBO 1군 구장 중 가장 작았다는 사실과 대비시키면 신축의 의미가 더 크게 다가옵니다.</div>
+      <div class="tip-box">💡 가이드 포인트: 몬스터월 뒤 불펜 벽에 붙은 "내가 던지는 이 공 안에 최강한화를 외치는 팬들이 있다"는 문구(양상문 코치가 옛 구장에 붙였던 것에서 유래)를 짚어주면 좋습니다.</div>
+      <div class="info-body">
+        <b>둘러볼 수 있는 것들</b><br>
+        <span style="color:#8A3A0E; font-weight:700;">[정사]</span> "몬스터월" — 우측 8m 높이 펜스(KBO 구장 중 최고 높이, 메이저리그 보스턴 펜웨이파크의 "그린 몬스터"는 11.3m로 3.3m 더 높음), 뒤에 아시아 최초 복층 구조 불펜(홈팀은 하단, 원정팀은 계단을 오르는 상단)<br>
+        <span style="color:#8A3A0E; font-weight:700;">[정사]</span> 국내 최초 좌우 비대칭 그라운드 — 좌측 8m, 우측 5m가 다른 구장보다 짧은 독특한 설계<br>
+        <span style="color:#8A3A0E; font-weight:700;">[정사]</span> 관중석에서 식장산을 바라보는 방향(기존 이글스파크는 보문산 방향이었음)<br>
+        <span style="color:#8A3A0E; font-weight:700;">[정사]</span> 팬스토어, 다양한 매점·카페 입점 — 1985 이닝스(스포츠펍), 더본테이스티(푸드코트), 빽다방 빵연구소 등<br>
+        <span style="color:#8A3A0E; font-weight:700;">[정사]</span> 3루측 관중석 상단 "인피니티풀"(가로 15m·세로 5m·수심 1.2m, 최대 40명) — 인근 자쿠지 9개소와 함께 별도 풀장 티켓 구매자에게 개방, 2025.7.1 NC전 시범운영을 거쳐 7.8 KIA전부터 정식 운영<br>
+        <span style="color:#8A3A0E; font-weight:700;">[정사]</span> 옛 홈구장 한밭야구장(구 이글스파크)이 바로 옆에 남아있어 신구 대비 관찰 가능 — 새 구장 개장으로 명칭이 "한밭 야구장"으로 환원됐고, 구조물 일부 철거 후 다목적체육관(탁구장·배드민턴장 등)으로 활용될 계획입니다.<br><br>
+        <span style="color:#8A3A0E; font-weight:700;">[정사]</span> 2007년부터 대전시가 서남부 종합스포츠타운 계획으로 신축을 추진했으나 그린벨트 해제 문제로 수차례 무산됐습니다. 2018년 지방선거에서 신구장 공약이 다시 불붙었고, 2019.3.21 부지가 중구 부사동(기존 한밭종합운동장 자리)으로 최종 확정됐습니다. 2023.3.22 기공식, 2025.3.5 개장했습니다. 벤치마킹 모델은 창원NC파크로, 그라운드를 지면보다 낮게 파고 1루를 홈 더그아웃으로 쓰는 동남향 설계를 채택했습니다. 사업비는 국비 150억+시비 1,308억+한화 486억으로 조달됐고, 한화는 2025~2049년 구장 운영권을 갖습니다.<br><br>
+        <span style="color:#F2895B; font-weight:700;">[야사썰]</span> 옛 이글스파크는 "세상에서 가장 많은 부처님을 모신 절"이라는 우스갯소리로 불렸다고 전해지는데, 이는 2013·2015년경 한화의 부진한 성적을 자조적으로 빗댄 표현입니다. 2018년 포스트시즌 진출로 "겨우 성불했다"는 식으로 이야기가 이어진다고 전해집니다.
+      </div>
+      <div class="info-body">8m 몬스터월과 복층 불펜이 잘 보이는 앵글, 옛 한밭야구장과 신축 구장이 나란히 보이는 전경, 팬스토어 굿즈 진열이 좋은 소재입니다.</div>
+    </div>
+  </div>
+
+  <!-- STOP 3 -->
+  <div class="sch-block">
+    <div class="sch-time">STOP 3 · 경기 관람</div>
+    <div class="sch-body">
+      <div class="sch-place">플레이볼 — 촬영 컷 위주로 짧게</div>
+      <div class="sch-lead">경기 내용은 매번 다르므로 고정 스크립트 없이 촬영 컷 리스트로만 운용</div>
+      <div class="btn-row">
+        <button class="info-btn" onclick="toggleInfo(this)">🎬 촬영 컷 리스트</button>
+        <button class="info-btn" onclick="toggleInfo(this)">💬 포인트</button>
+      </div>
+      <div class="info-body">
+        ⚠️ 이 구간은 상대팀·경기 내용에 따라 매번 달라져 고정 콘텐츠로 짤 수 없음 — 야구는 축구보다 경기 시간이 길고(3시간 내외) 정적인 구간이 많아, 아래는 편집 시 최소한으로 확보할 촬영 컷 체크리스트(합쳐서 편집본 약 1분 내외 예상):<br><br>
+        ① 선발 라인업 발표·시구 컷<br>
+        ② 첫 공(플레이볼) 순간 컷<br>
+        ③ 응원 전경 컷 (치어리더·응원단, 응원가 떼창)<br>
+        ④ 경기 장면 몇 컷 (홈런·삼진 등 하이라이트가 있으면 최우선)<br>
+        ⑤ 본인 리액션 컷 2~3개 (7회 초 스트레칭 타임 등 활용)<br>
+        ⑥ 경기 종료 순간 컷
+      </div>
+      <div class="info-body">야구는 7회 초 전 구단 공통으로 스트레칭 타임이 있어 이 순간이 리액션 컷 찍기 좋은 타이밍입니다. 나머지는 현장에서 애드리브로 판단하면 됩니다.</div>
+    </div>
+  </div>
+
+  <!-- STOP 4 -->
+  <div class="sch-block">
+    <div class="sch-time">STOP 4 · 저녁</div>
+    <div class="sch-body">
+      <div class="sch-place">부사동 — 경기장 바로 근처 상권</div>
+      <div class="sch-lead">"농민순대" 같은 로컬 노포가 자리한 구장 동네</div>
+      <div class="btn-row">
+        <button class="info-btn" onclick="toggleInfo(this)">📍 기본정보</button>
+        <button class="info-btn" onclick="toggleInfo(this)">💬 포인트</button>
+        <button class="info-btn" onclick="toggleInfo(this)">📜 이야기</button>
+        <button class="info-btn" onclick="toggleInfo(this)">🎬 촬영포인트</button>
+      </div>
+      <div class="info-body">구장이 있는 부사동에는 "농민순대"처럼 저렴한 가격과 푸짐한 양으로 오래 사랑받아온 로컬 노포가 있습니다(2017년 확장 이전). 대전 전체로 보면 대흥동·은행동(성심당 인근) 원도심 상권까지 이동해 2차를 즐기는 것도 방법입니다.</div>
+      <div class="info-body">경기 결과에 따라 분위기가 갈리는 건 어느 종목이나 마찬가지입니다 — 야구는 특히 시즌이 길어 "오늘 하루"보다 "이번 시즌 전체"에 대한 대화가 자연스럽게 나오는 편입니다.</div>
+      <div class="tip-box">💡 가이드 포인트: "39년 만에 새 구장이 생겼다"는 하루의 주제를, 저녁 자리에서 "그래도 옛 구장(한밭야구장)에 대한 애정도 남아있다"는 식으로 균형 있게 마무리하면 좋습니다.</div>
+      <div class="info-body"><span style="color:#8A3A0E; font-weight:700;">[정사]</span> 부사동 인근 로컬 맛집으로 "농민순대"가 자주 언급되며, 2017년 매장을 확장 이전했습니다.</div>
+      <div class="info-body">⚠️ 구체적 상권 규모나 추가 상호 정보는 이번 검색으로 충분히 확인하지 못했습니다 — 답사로 직접 골목을 둘러보는 것을 권장합니다. 신축 구장과 옛 구장이 나란히 보이는 야경, 경기 직후 유니폼 입은 팬들이 부사동 골목으로 흩어지는 모습이 좋은 소재입니다.</div>
+    </div>
+  </div>
+
+  <table class="cost-table">
+    <tr><th>항목</th><th>예상 비용(1인)</th></tr>
+    <tr><td>점심 (칼국수 또는 성심당)</td><td>8,000~15,000원</td></tr>
+    <tr><td>경기 입장권</td><td>좌석 등급별 상이 — 구단 티켓 확인</td></tr>
+    <tr><td>구장 내 간식·굿즈(선택)</td><td>5,000~20,000원</td></tr>
+    <tr><td>저녁 (부사동·원도심)</td><td>15,000~25,000원</td></tr>
+  </table>
+
+  <div class="cta-box">
+    <b>🎬 클로징 멘트 (촬영 마무리, 매 영상 반복 사용)</b><br>
+    "오늘은 노잼도시의 뜨거운 함성, 한화 이글스였습니다. 다음 고처사 직관여행은 어디로 갈지, 아래 댓글로 미리 신청받겠습니다 — 구독하고 기다려주세요."<br><br>
+    <b>다음 편 예고 한 줄</b>: "다음은 농구 또는 배구로, 새 종목을 준비 중입니다." (실제로는 완성된 다음 순번 구단명으로 교체)
+  </div>
+
+</div>
+
+<div id="panel-db" class="tab-panel">
+
+  <h2 class="section-h">🗂 구단사 — 빙그레에서 한화로</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>창단 배경과 "빙그레" 이름의 비밀</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>1984년 대전-충청 연고 OB 베어스가 서울로 연고이전한 이후, 지역 야구팬들의 요구로 새 구단 창단 논의가 시작됐습니다. 한국화약(현 한화)이 가입비 30억 원(한국야구회관 건립 기부로 대체)을 조건으로 1985.1.11 KBO 승인을 받아 대전 연고 제7구단 창단을 준비했습니다. 팀명 대국민 공모(2만5,000명 응모, 약 10%가 "이글스" 제안)를 거쳐 1986.3.8 "빙그레 이글스"로 창단식을 열었습니다(한밭종합운동장 야구장). 1993.11.1 "한화 이글스"로 개명했습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>구단 소유주는 창단 당시부터 한국화약그룹이었지만, 한국화약이 대중에게 화약·방위산업 이미지로 각인돼 있어 그룹 계열사 중 유일한 소비재(식품) 업체인 빙그레의 이름을 빌려왔다고 전해집니다. 옛 유니폼에 "화약가족" 패치가 붙은 것도 이 때문이라는 이야기가 있습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>"준우승 징크스"와 1999년 유일한 우승</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>1988·1989·1991년 한국시리즈에 진출했으나 모두 해태에 패배, 1992년에는 정규시즌 1위를 하고도 롯데에 패해 "준우승 징크스"라는 꼬리표가 붙었습니다. 1999년 이희수 감독 체제에서 정규시즌 3위로 포스트시즌에 올라 두산을 꺾고 롯데와 맞붙은 한국시리즈에서 구단 역사상 유일한 우승을 차지했습니다. "9회말 역전"이라는 극적인 명승부로 유명합니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>우승 시즌의 상징인 "99"라는 숫자는 이후 류현진이 원해 자신의 등번호로 사용했다고 전해집니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>2024년 18연패와 2025년 반전</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2024시즌 한용덕 감독 체제에서 시즌 14연패로 시작해 감독 사임, 최원호 대행 체제에서도 연패가 이어져 18연패로 삼미 슈퍼스타즈(1985년 기록)와 KBO 최다 연패 타이를 기록했습니다. 그러나 2025시즌 정규리그 2위를 차지해 2018년 이후 7년 만에 포스트시즌에 진출, 플레이오프에서 삼성을 3승 2패로 꺾고 2006년 이후 19년 만에 한국시리즈에 진출했습니다.</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 마스코트·상징</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority bg">⚪ 배경지식</span>엠블럼·팀컬러 변천사</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>심볼마크는 창단 때부터 "Eagles"의 첫 글자 "E"를 기반으로 유지되고 있습니다. 팀컬러는 주황(빙그레 시절)→빨강(1994~2007년 시범경기까지)→주황(2007년 한화 CI 변경 이후)으로 바뀌었습니다. 2007년 개편 엠블럼은 2024년까지 17년간 사용되며 K리그 대비 가장 오래된 엠블럼이었으나, 2024.11.12 18년 만에 새 엠블럼·유니폼으로 교체됐습니다. 새 엠블럼은 "폭풍 속을 항해하는 독수리"를 콘셉트로, 서브컬러를 다크그레이에서 다크네이비로 바꿨습니다.</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 응원문화</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>응원단장 홍창화와 치어리더 김연정</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>홍창화는 1999년 한국시리즈를 계기로 한화 팬이 됐고, 2006년 대학응원단 경력을 거쳐 한화 이글스 응원단장이 됐습니다. 치어리더 김연정은 2008 베이징올림픽 금메달리스트 출신으로, 2009시즌 입단해 "리빙 레전드"로 불립니다. 응원단은 오랫동안 스카이치어리더 에이전시와 계약해, 부산·창원 지역 출신 치어리더가 많이 거쳐갔습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>대표 응원가는 2016년부터 쓰이는 "Forever"(카멜롯의 곡을 파워메탈로 편곡, 후반부 고조될 때 "뛰어!" 구호와 함께 단체 점프 유도)와 2021년부터의 "쭉! 쭉! (선수이름)!" 콜입니다. 2015년 창단 30주년 기념으로 윤미래·타이거JK·Bizzy가 참여한 공식 응원가가 발표되기도 했습니다.</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 라이벌리</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority bg">⚪ 배경지식</span>뚜렷한 라이벌은 없지만…</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>충청도라는 지역 특색과 B2B 위주인 그룹 성향 등으로 나무위키에 별도 문서가 생성될 정도의 라이벌 관계는 형성되지 않았다고 알려져 있습니다. 하위권에 자주 함께 머물던 롯데 자이언츠와는 "조류동맹"(이글스·자이언츠 모두 새 이름)이라는 표현이 있으나 공식 라이벌리로 등록된 항목은 아닙니다.</p></div>
+      <div class="src-row"><span class="src-tag fact">정사</span><p>빙그레 이글스 시절에는 해태 타이거즈와 제과업계 라이벌 구도를 형성해, 1988~1991년 4년간 3차례나 한국시리즈에서 맞붙었습니다(모두 해태 승리).</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 레전드·인물</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>송진우 — "송골매"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>1989~2009년 소속(등번호 21번, 영구결번). KBO 통산 최다승(210승)·최다 이닝(3003이닝)·최다 탈삼진(2048개) 보유자로, 200승-2000탈삼진-3000이닝을 동시에 달성한 유일한 투수입니다. 1999년 한국시리즈 우승을 견인했습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>매서운 제구력과 기상에서 "송골매"라는 별명을, 한국프로야구선수협회 초대 회장을 지낸 이력에서 "회장님"이라는 별명을 얻었습니다. 은퇴 후 한화 투수코치·동의대 코치를 거쳐 해설위원으로 활동 중입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>장종훈 — "연습생 신화"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>1987~2005년 소속(등번호 35번, 구단 최초 영구결번). 신고선수(연습생) 출신으로 1992년 KBO 최초 40홈런(41개)을 달성했고, 통산 340홈런·1145타점·1771안타, 1991·1992년 리그 MVP를 수상했습니다. 1999년 한국시리즈 우승 주전 내야수였습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>연습생에서 KBO 최고 홈런왕·MVP로 성장한 이력 때문에 "연습생 신화"로 불립니다. 현역 마지막 타석에서 홈런을 치고 은퇴한 일화로도 유명합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>정민철 — "세이코"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>1992~1999년, 2002~2009년 소속(2000~2001년 일본 요미우리 자이언츠, 등번호 23번 영구결번). KBO 통산 161승(역대 2위), 8년 연속 10승 이상을 기록했고 1999년 한국시리즈 완투승으로 우승에 기여했습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>정교한 제구력이 정밀 시계 브랜드 같다는 뜻에서 "세이코"로 불렸습니다. 은퇴 후 투수코치·해설위원을 거쳐 한화 제10대 단장을 지냈습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>김태균 — 한미일 최다 연속 출루</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2001~2009년, 2012~2020년 소속(2010~2011년 일본 지바 롯데, 등번호 52번 영구결번). 2016~2017년 한미일 프로야구 사상 최다인 86경기 연속 출루를 기록했고(당시 KBO·일본·메이저리그 기록을 모두 경신), KBO 우타자 통산 최다안타(2209개)·통산 출루율 0.421을 보유합니다. 2001년 신인왕입니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>압도적인 출루 능력에서 "김출루"로 불렸고, 은퇴 후 해설위원·단장 어드바이저로 활동 중입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>구대성과 김인식 감독</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>구대성은 강력한 체인지업을 앞세운 마무리 투수로 1999년 한국시리즈 MVP를 수상했습니다. 김인식 감독은 2005~2009년 한화를 이끌며 2005~2007년 3년 연속 포스트시즌 진출(2006년 한국시리즈 준우승)을 이뤘고, 이후 국가대표팀 감독으로 2006 WBC 4강·2009 WBC 준우승·2015 프리미어12 우승을 지휘했습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>김인식 감독은 방출·부진 선수들을 재기시키는 스타일에서 "재활공장장", 국가대표 성과에서 "국민감독"으로 불렸습니다.</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 이슈·해프닝</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>63빌딩 조형물 철거 논란</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>신축구장 개장 초기 한화 구단이 설치했던 63빌딩 모형 조형물을 두고 논란이 있었습니다 — 소유권자인 대전시의 사전 허가 없이 설치됐다는 점, 그리고 "서울 랜드마크보다 대전 랜드마크(한빛탑)가 더 어울렸을 것"이라는 여론이 겹치며 결국 철거됐다고 전해집니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority bg">⚪ 배경지식</span>구장 명칭 갈등</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>개장 직전 구장 명칭을 두고 대전시와 한화 간 갈등이 있었다고 전해집니다 — 한화 측은 "한화생명 볼파크"를 원했으나 대전시가 "대전 한화생명 이글스파크"로 하라는 공문을 보내며 갈등이 불거졌고, 최종적으로 "대전 한화생명 볼파크"로 절충됐습니다.</p></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(id){
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+  document.getElementById('panel-'+id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  var tabsEl = document.querySelector('.tabs');
+  window.scrollTo({top: tabsEl.offsetTop, behavior:'smooth'});
+}
+function toggleInfo(btn){
+  var btnRow = btn.parentElement;
+  var buttons = Array.prototype.slice.call(btnRow.querySelectorAll('.info-btn'));
+  var idx = buttons.indexOf(btn);
+  var schBody = btnRow.parentElement;
+  var bodies = schBody.querySelectorAll('.info-body');
+  var target = bodies[idx];
+  var wasOpen = target.classList.contains('open');
+  buttons.forEach(function(b){b.classList.remove('open');});
+  bodies.forEach(function(b){b.classList.remove('open');});
+  if(!wasOpen){
+    btn.classList.add('open');
+    target.classList.add('open');
+  }
+}
+function toggleDB(header){
+  var body = header.nextElementSibling;
+  header.classList.toggle('open');
+  body.classList.toggle('open');
+}
+</script>
+
+</body>
+</html>

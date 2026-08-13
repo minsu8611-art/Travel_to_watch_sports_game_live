@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>고처사 직관여행 — 축구 · 인천 유나이티드 편</title>
+<style>
+  :root{
+    --navy-deep:#0A2A3D;
+    --navy:#0F3F5C;
+    --navy-light:#2E6E94;
+    --gold:#E8A93D;
+    --ink:#151E24;
+    --paper:#F5F8FA;
+    --card:#FFFFFF;
+    --line:#D8E2E8;
+    --muted:#6B7E88;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Pretendard','Noto Sans KR',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.7;
+  }
+  .cover{
+    background:linear-gradient(160deg, var(--navy-deep), var(--navy) 60%, var(--navy-light));
+    color:#fff;
+    padding:64px 24px 48px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .cover::after{
+    content:"";
+    position:absolute; inset:0;
+    background:repeating-linear-gradient(115deg, rgba(232,169,61,0.06) 0 2px, transparent 2px 40px);
+    pointer-events:none;
+  }
+  .cover-eyebrow{
+    font-size:13px; letter-spacing:4px; color:var(--gold); font-weight:700;
+    margin-bottom:14px; position:relative;
+  }
+  .cover h1{
+    font-size:34px; font-weight:800; margin-bottom:10px; position:relative;
+  }
+  .cover-sub{
+    font-size:15px; color:#D9E6EC; margin-bottom:28px; position:relative;
+  }
+  .cover-meta{
+    display:flex; justify-content:center; gap:10px; flex-wrap:wrap; position:relative;
+  }
+  .cover-meta-item{
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(232,169,61,0.4);
+    border-radius:20px;
+    padding:7px 16px;
+    font-size:13px;
+  }
+  .legend{
+    background:var(--card);
+    padding:16px 20px;
+    display:flex; gap:10px; flex-wrap:wrap; justify-content:center;
+    border-bottom:1px solid var(--line);
+    font-size:12px;
+  }
+  .legend-item{display:flex; align-items:center; gap:6px; color:var(--muted);}
+  .legend-dot{width:10px; height:10px; border-radius:3px; display:inline-block;}
+  .dot-fact{background:#0A2A3D;}
+  .dot-lore{background:#2E6E94;}
+
+  .course-intro{padding:28px 20px; background:var(--card); border-bottom:8px solid var(--paper);}
+  .course-intro-inner{max-width:720px; margin:0 auto;}
+  .intro-message{
+    font-size:17px; font-weight:700; color:var(--navy-deep);
+    padding-left:14px; border-left:4px solid var(--gold);
+    margin-bottom:16px;
+  }
+  .intro-desc{font-size:14px; color:var(--ink); opacity:0.85;}
+
+  .tabs{
+    display:flex; position:sticky; top:0; z-index:50;
+    background:var(--card); border-bottom:2px solid var(--line);
+  }
+  .tab-btn{
+    flex:1; padding:14px; text-align:center; font-size:15px; font-weight:700;
+    color:var(--muted); background:none; border:none; cursor:pointer;
+    border-bottom:3px solid transparent;
+  }
+  .tab-btn.active{color:var(--navy-deep); border-bottom:3px solid var(--gold);}
+
+  .tab-panel{display:none; padding:20px; max-width:720px; margin:0 auto;}
+  .tab-panel.active{display:block;}
+
+  .notice-box{
+    background:#FFF3DC; border:1px solid var(--gold); border-radius:10px;
+    padding:14px 16px; font-size:13px; margin-bottom:20px; color:#6B4E12;
+  }
+  .notice-box b{color:#8A6100;}
+
+  .sch-block{margin-bottom:6px;}
+  .sch-time{
+    font-size:13px; font-weight:800; color:var(--gold);
+    background:var(--navy-deep); display:inline-block;
+    padding:4px 12px; border-radius:14px; margin-bottom:8px;
+  }
+  .sch-body{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:18px; margin-bottom:22px; position:relative;
+  }
+  .sch-body::before{
+    content:""; position:absolute; left:-1px; top:0; bottom:0; width:4px;
+    background:var(--navy-light); border-radius:4px 0 0 4px;
+  }
+  .sch-place{font-size:18px; font-weight:800; color:var(--navy-deep); margin-bottom:6px;}
+  .sch-lead{font-size:13.5px; color:var(--muted); margin-bottom:14px;}
+
+  .btn-row{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:4px;}
+  .info-btn{
+    font-size:12.5px; font-weight:600; padding:7px 12px;
+    border-radius:8px; border:1px solid var(--line); background:var(--paper);
+    color:var(--navy-deep); cursor:pointer;
+  }
+  .info-btn.open{background:var(--navy-deep); color:#fff; border-color:var(--navy-deep);}
+  .info-body{
+    display:none; font-size:13.5px; padding:12px 4px 4px; color:var(--ink);
+  }
+  .info-body.open{display:block;}
+  .tip-box{
+    background:#E6EEF2; border-left:3px solid var(--navy-light);
+    padding:10px 12px; font-size:12.5px; border-radius:6px; margin-bottom:10px; color:var(--navy-deep);
+  }
+
+  .cost-table{
+    width:100%; border-collapse:collapse; margin:20px 0; font-size:13px;
+    background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden;
+  }
+  .cost-table th{background:var(--navy-deep); color:#fff; padding:10px; text-align:left;}
+  .cost-table td{padding:10px; border-top:1px solid var(--line);}
+
+  .db-item{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    margin-bottom:12px; overflow:hidden;
+  }
+  .db-item-header{
+    padding:14px 16px; font-size:14.5px; font-weight:700; color:var(--navy-deep);
+    cursor:pointer; display:flex; justify-content:space-between; align-items:center;
+  }
+  .db-item-header:after{content:"+"; color:var(--gold); font-size:18px;}
+  .db-item-header.open:after{content:"−";}
+  .db-item-body{display:none; padding:0 16px 16px;}
+  .db-item-body.open{display:block;}
+  .src-row{display:flex; gap:10px; margin-bottom:10px; align-items:flex-start;}
+  .src-tag{
+    flex-shrink:0; font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px;
+    color:#fff; white-space:nowrap; margin-top:2px;
+  }
+  .src-tag.fact{background:#0A2A3D;}
+  .src-tag.lore{background:#2E6E94;}
+  .src-row p{font-size:13px; color:var(--ink);}
+
+  h2.section-h{font-size:16px; color:var(--navy-deep); margin:22px 0 12px; font-weight:800;}
+
+  .lunch-options{display:flex; flex-direction:column; gap:14px;}
+  .lunch-option{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:14px 16px;}
+  .lunch-name{font-size:15px; font-weight:800; color:var(--navy-deep); margin-bottom:4px;}
+  .lunch-food{font-size:12.5px; font-weight:700; color:var(--gold); background:rgba(46,110,148,0.08); display:inline-block; padding:3px 10px; border-radius:12px; margin-bottom:8px;}
+  .lunch-desc{font-size:13px; color:var(--ink); opacity:0.9;}
+  .lunch-note{font-size:12.5px; color:var(--muted); margin-top:10px; padding-top:10px; border-top:1px dashed var(--line);}
+
+  .hook-box{background:var(--ink); color:#fff; padding:22px 20px; text-align:center;}
+  .hook-eyebrow{font-size:12px; color:var(--gold); font-weight:700; letter-spacing:2px; margin-bottom:8px;}
+  .hook-line{font-size:16px; font-weight:700; line-height:1.6;}
+  .hook-sub{font-size:12.5px; color:#C9DBE4; margin-top:8px;}
+  .runtime-bar{display:flex; justify-content:center; gap:16px; background:var(--paper); padding:10px; font-size:12px; color:var(--muted); border-bottom:1px solid var(--line);}
+  .cta-box{background:var(--card); border:2px dashed var(--navy-light); border-radius:12px; padding:18px; margin-top:24px; font-size:13.5px; color:var(--ink);}
+  .cta-box b{color:var(--navy-deep);}
+  .priority{display:inline-block; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:5px; margin-right:6px; vertical-align:middle;}
+  .priority.must{background:#C0392B; color:#fff;}
+  .priority.nice{background:#E8A93D; color:#4A3300;}
+  .priority.bg{background:#D8E2E8; color:#0A2A3D;}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-eyebrow">고처사 직관여행 시리즈 · 축구 편</div>
+  <h1>인천 유나이티드 — 생존왕의 아귀찜</h1>
+  <div class="cover-sub">물텀벙(아귀찜) 한 그릇 → 관중석과 1m, 가장 가까운 축구전용구장 → 파랑검정의 함성 → 숭의동 저녁 골목</div>
+  <div class="cover-meta">
+    <div class="cover-meta-item">📍 인천축구전용경기장(숭의아레나)</div>
+    <div class="cover-meta-item">⚽ 인천 유나이티드 홈경기</div>
+    <div class="cover-meta-item">🕐 경기시작 시각은 라운드별 확인 필요</div>
+    <div class="cover-meta-item">🍶 점심~저녁 코스</div>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><span class="legend-dot dot-fact"></span>정사</div>
+  <div class="legend-item"><span class="legend-dot dot-lore"></span>야사썰</div>
+</div>
+
+<div class="hook-box">
+  <div class="hook-eyebrow">🎬 콜드오픈 (촬영 시작 전 카메라 앞에서 먼저 던질 말)</div>
+  <div class="hook-line">"21년간 단 한 번도 강등되지 않던 팀이, 강등도 승격도 '다이렉트'로 해냈습니다."</div>
+  <div class="hook-sub">→ 여기서 바로 점심으로 넘어가지 말고, "그 롤러코스터 이야기를 오늘 순서대로 다 풀어보겠습니다" 한 마디를 붙인 뒤 STOP1으로 진입</div>
+</div>
+<div class="runtime-bar">
+  <span>⏱ 예상 총 러닝타임 8~10분</span>
+  <span>점심 2분 · 경기장 3분 · 경기 1분 · 저녁 2~3분</span>
+</div>
+
+<div class="course-intro">
+  <div class="course-intro-inner">
+    <div class="intro-message">"강등도 다이렉트, 승격도 다이렉트" — 밥 먹고, 걷고, 축구 보고, 술 한 잔</div>
+    <div class="intro-desc">
+      인천 유나이티드는 2003년 창단 이후 2024년까지 21년간 단 한 번도 K리그2로 강등된 적 없는 유일한 시민구단으로 "생존왕"이라 불렸습니다. 2024년 결국 다이렉트 강등을 당했지만, 2025년 단 한 시즌 만에 K리그2 우승으로 다이렉트 승격하며 그 별명을 되찾았습니다. 점심은 인천 향토음식 물텀벙(아귀찜)으로 시작해, 오후엔 관중석과 그라운드 거리가 국내 최단인 인천축구전용경기장(숭의아레나)의 독특한 구조를 돌아보고, 저녁 경기 관람 후에는 숭의동 인근 상권에서 마무리합니다.<br><br>
+      ⚠️ 경기 시작 시각은 라운드마다 방송 편성에 따라 달라지므로, 이 코스의 시간 표기는 "몇 시"가 아니라 "몇 번째 순서"로 구성했습니다. 실제 진행 시에는 확정된 킥오프 시각 기준으로 앞뒤 일정을 역산해 배치하시면 됩니다.
+    </div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('sch')">📋 일정</button>
+  <button class="tab-btn" onclick="switchTab('db')">🗂 콘텐츠 DB</button>
+</div>
+
+<div id="panel-sch" class="tab-panel active">
+
+  <div class="notice-box">
+    <b>⚠️ 진행 전 확인사항</b><br>
+    · 경기 시작 시각은 K리그 공식 홈페이지(kleague.com)에서 라운드 발표 후 확정 — 사전 확정 금지<br>
+    · 물텀벙(아귀찜)은 인천 향토음식이지만 "공식 특화거리"는 용현동(경기장에서 다소 거리 있음)에 있음 — 경기장 코앞(숭의동)에도 개별 물텀벙 노포가 있어 이쪽을 메인으로 잡음<br>
+    · 인천축구전용경기장은 잔디 컨디션 이슈가 고질적으로 제기되는 구장임(구단 재정 문제와 결부된 사안)<br>
+    · <b>우천취소 플랜B</b>: 경기 취소 시 STOP1(점심)·STOP2(경기장 외관·블루마켓·지하 스포츠 타임라인)까지는 그대로 진행 가능 — STOP3·4는 다음 방문으로 넘기거나, 저녁 상권만 먼저 당겨서 촬영
+  </div>
+
+  <!-- STOP 1 -->
+  <div class="sch-block">
+    <div class="sch-time">STOP 1 · 점심</div>
+    <div class="sch-body">
+      <div class="sch-place">점심 — 인천 특산음식</div>
+      <div class="sch-lead">"덩치만 크고 쓸모없다"던 아귀부터, 전국구로 유명한 신포 닭강정까지</div>
+      <div class="lunch-options">
+        <div class="lunch-option">
+          <div class="lunch-name">🐡 물텀벙(아귀찜)</div>
+          <div class="lunch-food">맛집거리: 숭의동 노포(경기장과 같은 동네)</div>
+          <div class="lunch-desc">아귀의 별칭이 "물텀벙" — 어부들이 쓸모없다며 바다에 던질 때 나던 소리에서 유래했다고 전해짐. 6·25전쟁 이후 값싼 안줏거리로 자리잡으며 인천 향토음식이 됨. 경기장과 같은 숭의동에 "길손물텀벙"(경인로7번길 4) 등 개별 노포가 있음. ⚠️ 공식 "용현물텀벙특화음식거리"는 용현동(용현사거리~인하대 방향)에 별도로 있어 경기장과는 다소 거리가 있음 — 숭의동 개별 노포 쪽이 더 현실적.</div>
+        </div>
+        <div class="lunch-option">
+          <div class="lunch-name">🍗 신포 닭강정</div>
+          <div class="lunch-food">맛집거리: 신포시장</div>
+          <div class="lunch-desc">인천 개항장 인근의 유명 전통시장. 닭강정이 전국적으로 알려진 명물. ⚠️ 경기장(도원동)과는 다소 거리가 있어 정확한 이동시간 확인 필요.</div>
+        </div>
+      </div>
+      <div class="lunch-note">💡 물텀벙 서사는 "못생기고 버림받던 생선이 명물이 됐다"는 이야기라, 뒤에 나올 "생존왕" 인천 유나이티드 이미지와 연결하면 하루 전체가 하나로 묶입니다.</div>
+    </div>
+  </div>
+
+  <!-- STOP 2 -->
+  <div class="sch-block">
+    <div class="sch-time">STOP 2 · 오후</div>
+    <div class="sch-body">
+      <div class="sch-place">인천축구전용경기장 — 경기장의 매력 돌아보기</div>
+      <div class="sch-lead">관중석과 그라운드 거리 단 1m, 국내에서 가장 가까이서 보는 축구장</div>
+      <div class="btn-row">
+        <button class="info-btn" onclick="toggleInfo(this)">📍 기본정보</button>
+        <button class="info-btn" onclick="toggleInfo(this)">💬 포인트</button>
+        <button class="info-btn" onclick="toggleInfo(this)">📜 이야기</button>
+        <button class="info-btn" onclick="toggleInfo(this)">🎬 촬영포인트</button>
+      </div>
+      <div class="info-body">
+        중구 참외전로 246(도원동) 소재, 애칭 "숭의아레나". 2012년 개장, 수용인원 약 20,300명(지하 3층·지상 5층 규모, 지하주차장 약 2,000대). 월드컵경기장을 제외하면 포항스틸야드·광양축구전용구장·창원축구센터에 이어 국내 4번째로 지어진 축구전용구장.
+      </div>
+      <div class="info-body">이 구장은 "작지만 밀도 높은 구장"이라는 각도로 풀면 좋습니다 — 규모로는 서울·울산에 못 미치지만, 관중석과의 거리는 오히려 국내 최고 수준이라는 역설적 매력이 있습니다.</div>
+      <div class="tip-box">💡 가이드 포인트: "생존왕" 서사를 여기서 짚어주면 좋습니다 — 21년간 단 한 번도 강등되지 않다가 2024년 처음 강등, 2025년 단 한 시즌 만에 다이렉트 재승격한 롤러코스터 서사입니다. 이 구장 자체도 "이전해서 자리잡은 곳"이라는 걸 함께 짚으면 좋습니다.</div>
+      <div class="info-body">
+        <b>둘러볼 수 있는 것들</b><br>
+        <span style="color:#0A2A3D; font-weight:700;">[정사]</span> 관중석-그라운드 거리 1m 구조 체감 — 선수단 벤치도 관중석에 포함된 독특한 설계. 국내 최고 수준의 밀착도로, 2019년 완공된 DGB대구은행파크 정도만 비교될 수준<br>
+        <span style="color:#0A2A3D; font-weight:700;">[정사]</span> 블루마켓(구단 공식 굿즈샵), 하이네켄펍(구장 내 펍) — 경기장 내부 부대시설<br>
+        <span style="color:#0A2A3D; font-weight:700;">[정사]</span> 지하통로 "인천 스포츠 타임라인" — 철거된 옛 숭의종합경기장·숭의야구장 역사 자료 전시<br>
+        <span style="color:#0A2A3D; font-weight:700;">[정사]</span> 2021.6.7 별세한 유상철 前 감독(2019년 인천 지휘, 투병 중에도 K리그1 잔류를 이끔)을 기려 경기장 내 팬 추도공간이 마련됐고, 발인 전까지 400여 명의 팬이 다녀갔습니다. 매년 기일마다 구단이 추모 메시지를 전하고 있습니다<br>
+        <span style="color:#0A2A3D; font-weight:700;">[정사]</span> 도원역 앞 북측 광장 매치데이 푸드트럭(경기일에만 운영)<br>
+        <span style="color:#0A2A3D; font-weight:700;">[정사]</span> 경기장을 중심으로 웨딩홀·피트니스클럽·홈플러스·축구체험 및 전시관 등이 재정 안정을 위한 수익시설로 함께 조성됐고, 4개 동 주상복합 건물도 같은 부지에 들어서 있음<br>
+        <span style="color:#0A2A3D; font-weight:700;">[정사]</span> 경기장 행정구역이 중구(도원동)와 미추홀구(옛 숭의동 관할)로 나뉜 채 지어져, 한동안 두 구청이 명칭·관할권을 두고 다퉜습니다 — 결국 "인천축구전용경기장"이라는 중립적 이름으로 정리됐고, 홈 서포터석(S석)은 미추홀구, 원정석(N석)은 중구 관할로 나뉘어 있음<br>
+        <span style="color:#2E6E94; font-weight:700;">[야사썰]</span> 2013년 인천시가 경기장 위탁 운영권을 단 1만 원에 인천 유나이티드로 넘겨, 구단이 대관료 등 고정비용을 아낄 수 있게 됐다고 알려져 있습니다.<br><br>
+        <span style="color:#0A2A3D; font-weight:700;">[정사]</span> 인천 유나이티드는 2003년 창단부터 2011년까지 인천문학경기장(2002월드컵 개최지)을 홈구장으로 사용하다가, 2012년 지금의 인천축구전용경기장(숭의아레나)으로 홈구장을 이전했습니다 — 축구전용구장이 옛 숭의종합경기장·숭의야구장 부지에 새로 건설되며 이뤄진 이전입니다. 2012.3.11 수원 삼성과의 개장경기로 이 구장의 K리그 역사가 시작됐으나, 발권기 오류로 입장 대기가 길어지며 만원관중(정원 미달, 17,662명)에 실패했고 경기도 0-2로 패배했습니다.<br><br>
+        <span style="color:#0A2A3D; font-weight:700;">[정사]</span> 이 부지의 뿌리는 훨씬 더 깊습니다 — 인천 최초의 종합운동장이던 "웃터골운동장"(현 제물포고 교정, 1920년 개설)을 대체하기 위해 1934년 지금의 숭의동에 "인천공설운동장"이 새로 지어졌고, 1936.8.2 개장기념 체육행사가 열렸습니다. 1950~60년대에는 미군정이 복구하며 "그라운드"와 "운동장"을 합친 "그라운동장"이라는 별칭으로 불렸고, 1964년 확장과 함께 "인천종합운동장"으로 개명됐습니다. 이 부지 내 숭의야구장(1934년 개장)은 좌우 91m·중간 110m로 국내에서 가장 작은 야구장이었는데, 1989년 태평양 돌핀스 김성근 감독이 홈런을 줄이려 외야 펜스를 7m까지 높인 일화가 있습니다. 1980~90년대 삼미 슈퍼스타즈·청보 핀토스·태평양 돌핀스·현대 유니콘스로 이어진 인천 연고 프로야구단들의 홈구장이었으나, 2002년 인천문학경기장 개장 이후 이용 빈도가 줄었고 2008년 철거돼 지금의 축구전용경기장이 들어섰습니다.<br><br>
+        <span style="color:#2E6E94; font-weight:700;">[야사썰]</span> 문학경기장은 육상트랙이 있는 종합경기장이라 관중석과 그라운드 거리가 멀어 축구 전용 관전 환경으로는 아쉽다는 평가가 많았다고 전해지는데, 숭의아레나 건설의 주요 명분 중 하나가 바로 이 "관중석 밀착형 구조"였습니다.<br><br>
+        <span style="color:#2E6E94; font-weight:700;">[야사썰]</span> 남쪽으로 막힌 U자형 지붕 구조로 통풍·일조량이 부족해 잔디 생육 문제가 10여 년째 반복되고 있습니다. 구단 재정이 열악해 매년 흙과 잔디를 갈아엎기도 어렵다는 것이 구단 측 설명입니다. 다만 K리그 자료를 종합하면 인천 구단 예산 자체는 시도민구단 중 하위권이 아니라는 반론도 있어, "가난해서 잔디 관리가 안 된다"는 설명은 절반만 맞는 이야기로 볼 수 있습니다. 2012년 개장 이후 단 한 번도 만원사례를 기록한 적이 없습니다.
+      </div>
+      <div class="info-body">그라운드와 관중석이 맞닿은 구조를 보여주는 로우앵글, 블루마켓 굿즈 진열, 지하통로 인천 스포츠 타임라인 전시물이 좋은 소재입니다.</div>
+    </div>
+  </div>
+
+  <!-- STOP 3 -->
+  <div class="sch-block">
+    <div class="sch-time">STOP 3 · 경기 관람</div>
+    <div class="sch-body">
+      <div class="sch-place">킥오프 — 촬영 컷 위주로 짧게</div>
+      <div class="sch-lead">경기 내용은 매번 다르므로 고정 스크립트 없이 촬영 컷 리스트로만 운용</div>
+      <div class="btn-row">
+        <button class="info-btn" onclick="toggleInfo(this)">🎬 촬영 컷 리스트</button>
+        <button class="info-btn" onclick="toggleInfo(this)">💬 포인트</button>
+      </div>
+      <div class="info-body">
+        ⚠️ 이 구간은 상대팀·경기 내용에 따라 매번 달라져 고정 콘텐츠로 짤 수 없음 — 아래는 편집 시 최소한으로 확보할 촬영 컷 체크리스트(합쳐서 편집본 약 1분 내외 예상):<br><br>
+        ① 선수 입장 컷 (터널 통과, 라인업)<br>
+        ② 킥오프 순간 컷<br>
+        ③ 응원 전경 컷 (파랑검정 골대 뒤 구역, 걸개)<br>
+        ④ 경기 장면 몇 컷 (하이라이트성, 골 장면이 있으면 최우선)<br>
+        ⑤ 본인 리액션 컷 2~3개 (환호·아쉬움 등 감정 위주)<br>
+        ⑥ 종료 휘슬·결과 확정 순간 컷
+      </div>
+      <div class="info-body">관중석이 그라운드와 워낙 가까워 선수 표정까지 잡히는 게 이 구장만의 장점입니다. 나머지는 현장에서 애드리브로 판단하면 됩니다.</div>
+    </div>
+  </div>
+
+  <!-- STOP 4 -->
+  <div class="sch-block">
+    <div class="sch-time">STOP 4 · 저녁</div>
+    <div class="sch-body">
+      <div class="sch-place">숭의동·도원역 인근 상권</div>
+      <div class="sch-lead">이름난 거리는 아니지만 다이닝코드 기준 460곳 이상 집계되는 실제 밀집 지역</div>
+      <div class="btn-row">
+        <button class="info-btn" onclick="toggleInfo(this)">📍 기본정보</button>
+        <button class="info-btn" onclick="toggleInfo(this)">💬 포인트</button>
+        <button class="info-btn" onclick="toggleInfo(this)">📜 이야기</button>
+        <button class="info-btn" onclick="toggleInfo(this)">🎬 촬영포인트</button>
+      </div>
+      <div class="info-body">다이닝코드 "숭의동" 카테고리에 460곳 이상이 집계됩니다. 이화찹쌀순대(1968년 창업, 도원동)처럼 반세기 넘은 노포도 있고, 스지탕·짬뽕·우동 등 스펙트럼이 다양합니다. 도원역 1번 출구에서 경기장까지 도보 2~3분으로 K리그 구장 중 역과 가장 가까운 편입니다.</div>
+      <div class="info-body">특정 상호 하나를 밀기보다, "역에서 3분 거리에 이만큼 다양한 노포가 있다"는 접근성 자체를 콘텐츠로 풀면 좋습니다.</div>
+      <div class="tip-box">💡 가이드 포인트: STOP1의 물텀벙과 겹치지 않게, 여기서는 스지탕·짬뽕·순대국 등 다른 메뉴로 다양성을 보여주는 방향이 좋습니다.</div>
+      <div class="info-body"><span style="color:#0A2A3D; font-weight:700;">[정사]</span> 이화찹쌀순대는 1968년 도원동에서 영업을 시작한 전통 맛집으로, 순대국밥·순대·모둠순대가 대표 메뉴입니다.</div>
+      <div class="info-body">도원역 출구에서 경기장이 바로 보이는 근접성, 경기 직후 유니폼 입은 팬들이 역 주변 골목으로 흩어지는 모습이 좋은 마무리 장면입니다.</div>
+    </div>
+  </div>
+
+  <table class="cost-table">
+    <tr><th>항목</th><th>예상 비용(1인)</th></tr>
+    <tr><td>점심 (물텀벙/아귀찜)</td><td>20,000~35,000원(2인 이상 주문 기본)</td></tr>
+    <tr><td>경기 입장권</td><td>좌석 등급별 상이 — kleague 티켓 확인</td></tr>
+    <tr><td>구장 내 간식·굿즈(선택)</td><td>5,000~20,000원</td></tr>
+    <tr><td>저녁 (숭의동 인근)</td><td>10,000~20,000원</td></tr>
+  </table>
+
+  <div class="cta-box">
+    <b>🎬 클로징 멘트 (촬영 마무리, 매 영상 반복 사용)</b><br>
+    "오늘은 생존왕, 인천 유나이티드였습니다. 다음 고처사 직관여행은 어디로 갈지, 아래 댓글로 미리 신청받겠습니다 — 구독하고 기다려주세요."<br><br>
+    <b>다음 편 예고 한 줄</b>: "다음은 K리그 최다 우승, 전북 현대 모터스입니다." (실제로는 완성된 다음 순번 구단명으로 교체)
+  </div>
+
+</div>
+
+<div id="panel-db" class="tab-panel">
+
+  <h2 class="section-h">🗂 구단사 — 시민구단의 롤러코스터</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>창단 배경과 초기 역사 (2003~2005)</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2002 한일월드컵 이후 전국 월드컵경기장 활용과 K리그 저변 확대를 위해 대도시 중심 신생 구단 창단이 추진됐고, 인천은 시민·지자체·기업이 함께하는 시민구단 모델을 선택했습니다. 2003.12.30 창단, 시민 공모로 구단명이 "인천 유나이티드 FC"로 확정됐습니다("유나이티드"는 창단 주체들의 "연합"을 상징). 초기 창단자금은 150억 원으로, 2002월드컵 잔여자금 30억 원과 기업 자금 유치·시민주 공모로 조달했습니다.</p></div>
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2004년 창단 첫 시즌은 전기리그 13위에 그쳤으나 후기리그 4위로 반등했습니다. 2005년 리그 준우승(창단 2년차)으로 "시민구단의 돌풍"을 일으켰고, 이를 소재로 한 다큐멘터리 영화 〈비상〉이 2006년 개봉했습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>"생존왕" — 21년 무강등의 기록</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2016년 승강제 도입 이후 인천은 단 한 번도 K리그2로 강등된 적이 없어 "생존왕"이라는 별명을 얻었습니다. 특히 2016~2020년은 매 시즌 극적인 막판 반등으로 잔류에 성공하며 이 이미지를 공고히 했습니다. 2022년에는 4위를 기록하며 AFC 챔피언스리그 예선 진출에 성공하기도 했습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>2023년 ACL 대비 무리한 투자로 인한 적자로 2024년 여름 이적시장을 허무하게 보냈고, 결국 2024시즌 창단 첫 다이렉트 강등을 당하며 21년 만에 K리그2로 내려갔습니다. 다만 2025시즌 K리그2 우승으로 단 한 시즌 만에 K리그1로 다이렉트 승격했습니다 — 강등과 승격을 모두 "다이렉트"로 경험한 특별한 기록을 갖게 됐습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>엠블럼·마스코트·구단가</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2003.12.23~27 온라인 설문조사(응모 5,002명 중 2,296명, 46% 지지)로 엠블럼이 선정됐습니다. 타원형 모양에 인천을 상징하는 닻·방향키·비상하는 날개 문양을 조합했고, 블루·블랙 줄무늬로 해양도시 인천의 역동성을 표현했습니다. 마스코트 "유티"는 인천을 상징하는 두루미를 형상화했으며, 2020년 리뉴얼로 서브 마스코트 버미(물범)·애이니·꼬미·등대리(등대)가 추가됐습니다. 구단 캐치프레이즈는 "우리는 인천이다", 구단가는 가수 부활(김태원 작사·작곡)의 "새벽"입니다.</p></div>
+      <div class="src-row"><span class="src-tag fact">정사</span><p>시민구단 취지를 살려 창단과 함께 12번을 영구결번 처리했습니다(12번째 선수=서포터·팬).</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>클럽하우스 부재 — 19년의 설움</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>K리그1 구단 중 유일하게 19년간 전용 클럽하우스가 없었습니다. 훈련장으로 쓰던 문학경기장 보조경기장은 인천시 소유의 공공체육시설이라 다른 단체와 공유해야 했습니다. 2022.12.27, 창단일로부터 6,937일(만 18년 11개월 27일) 만에 인천선학경기장 부지에 클럽하우스 "인천 유나이티드 FC 축구센터"가 개관했습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>공사가 원자재(철근) 수급난으로 두 차례 연장되는 등 우여곡절이 있었습니다.</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 마스코트·상징</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>엠블럼·마스코트·구단가</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2003.12.23~27 온라인 설문조사(응모 5,002명 중 2,296명, 46% 지지)로 엠블럼이 선정됐습니다. 타원형 모양에 인천을 상징하는 닻·방향키·비상하는 날개 문양을 조합했고, 블루·블랙 줄무늬로 해양도시 인천의 역동성을 표현했습니다. 마스코트 "유티"는 인천을 상징하는 두루미를 형상화했으며, 2020년 리뉴얼로 서브 마스코트 버미(물범)·애이니·꼬미·등대리(등대)가 추가됐습니다. 구단 캐치프레이즈는 "우리는 인천이다", 구단가는 가수 부활(김태원 작사·작곡)의 "새벽"입니다.</p></div>
+      <div class="src-row"><span class="src-tag fact">정사</span><p>시민구단 취지를 살려 창단과 함께 12번을 영구결번 처리했습니다(12번째 선수=서포터·팬).</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 응원문화</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority bg">⚪ 배경지식</span>서포터즈 "파랑검정"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>인천 유나이티드의 공식 서포터즈는 구단 상징색을 그대로 딴 "파랑검정"입니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>열악한 재정 기반과 얇은 선수층, 잦은 선수 이탈에도 우수 신인과 산전수전 다 겪은 준척급 선수들이 강한 팀워크로 분전하는 것이 창단 이후 전통적 팀 컬러로 평가받습니다.</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 라이벌리</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>FC서울 — "경인 더비" / 수원 삼성·수원FC — "수인선 더비"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>FC서울과는 "경인 더비", 수원 삼성 블루윙즈와는 "수인선 더비"로 불립니다. 수도권 전철 수인선의 인천 원도심 구간(송도역~인천역) 개통 이후 안산·수원 구간까지 완전 개통되며, 안산 그리너스·수원FC와의 "수인선 더비"도 기대를 모으고 있습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority bg">⚪ 배경지식</span>부천 FC 1995 — "032 더비"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>인천의 지역번호 032에서 딴 명칭으로, 인접 도시 부천과의 더비입니다.</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 레전드·인물</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>임중용 — "영원한 캡틴"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2004~2011년 선수로 뛰며 통산 231경기(6골 3도움)를 기록, 2005년 K리그 준우승 당시 주장을 맡아 베스트 11에 선정됐습니다. 구단 역대 출장 2위입니다. 은퇴 후 코치·감독대행을 거쳐 현재 구단 프런트에서 일하고 있습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>창단 초기부터 팀의 중심축 역할을 해왔다는 의미로 "파란 검은 피"라는 별칭으로도 불립니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>스테판 무고사 — 구단 역대 최다 득점자</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2018~2022, 2023~ 소속. 구단 역대 최다 득점(111골)·최다 공격포인트(129개) 기록 보유자로, 구단 최초로 통산 100골을 넘겼습니다. "제2의 데얀"이라는 별명과 함께 "인천의 폭격기"로도 불리며, 득점 후 펼치는 "인천은 강하다" 세리머니가 시그니처입니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>해외 리그로 떠났다가도 다시 인천으로 돌아온 이력이 있어, 인천에 대한 애정이 각별한 선수로 팬들 사이에서 회자됩니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>유상철 — 2019년 명예 감독</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2019년 강등 위기의 인천 감독으로 부임해 팀의 K리그1 잔류를 이끌었습니다. 부임 직후인 그해 10월 췌장암 4기 진단을 받았음에도 투병 중 벤치를 지켰고, 시즌 종료 후 건강상의 이유로 물러났습니다. 2021.6.7 별세했습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>선수 시절에도 K리그·국가대표 레전드로, 1998 프랑스월드컵 벨기에전 동점골과 2002 한일월드컵 폴란드전 쐐기골(한국 월드컵 첫 승리)로 잘 알려져 있습니다. 인천 구단은 매년 기일마다 추모 메시지를 전하고 있습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>김도혁과 그 밖의 기록 보유자들</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>김도혁(2014~2025, 군 복무 기간 제외)은 구단 역대 최다 출장(302경기, 18골 21도움) 기록 보유자로 "하프스타"라는 애칭으로 불립니다. 제르소는 구단 최다 도움(25도움), 골키퍼 김이섭은 최다 무실점 경기(46경기) 기록을 보유합니다. 엘리아스 아길라르(2018, 2020~2022)는 인천 최초로 MF 부문 시즌 베스트 11에 선정됐고, 2020시즌 최종전 서울 원정 결승골로 극적 잔류를 이끈 일화가 있습니다.</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 이슈·해프닝</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>2012년 "두루치기 사건"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2012년 경기장 개장 초기, 대전 시티즌 팬이 경기장에 난입해 인천 마스코트 유티를 폭행한 사건이 있었습니다("두루치기 사건"으로 통칭).</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>2016년 그라운드 난입 헹가래</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2016년 리그 최종라운드 수원FC전 승리로 극적 잔류를 확정한 뒤, 흥분한 팬들이 그라운드로 들어와 선수들을 헹가래 치는 훈훈한 장면이 있었습니다. 이후로는 팬 난입이 예상될 경우 구단이 방송으로 이를 막고 있습니다.</p></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(id){
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+  document.getElementById('panel-'+id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  var tabsEl = document.querySelector('.tabs');
+  window.scrollTo({top: tabsEl.offsetTop, behavior:'smooth'});
+}
+function toggleInfo(btn){
+  var btnRow = btn.parentElement;
+  var buttons = Array.prototype.slice.call(btnRow.querySelectorAll('.info-btn'));
+  var idx = buttons.indexOf(btn);
+  var schBody = btnRow.parentElement;
+  var bodies = schBody.querySelectorAll('.info-body');
+  var target = bodies[idx];
+  var wasOpen = target.classList.contains('open');
+  buttons.forEach(function(b){b.classList.remove('open');});
+  bodies.forEach(function(b){b.classList.remove('open');});
+  if(!wasOpen){
+    btn.classList.add('open');
+    target.classList.add('open');
+  }
+}
+function toggleDB(header){
+  var body = header.nextElementSibling;
+  header.classList.toggle('open');
+  body.classList.toggle('open');
+}
+</script>
+
+</body>
+</html>

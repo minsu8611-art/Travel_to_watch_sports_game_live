@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>고처사 직관여행 — 축구 · 울산 HD FC 편</title>
+<style>
+  :root{
+    --blue-deep:#0B2E5C;
+    --blue:#0F4C9C;
+    --blue-light:#3E7FD6;
+    --gold:#F2B33D;
+    --ink:#141C24;
+    --paper:#F5F8FB;
+    --card:#FFFFFF;
+    --line:#D9E3F0;
+    --muted:#6B7E94;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Pretendard','Noto Sans KR',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.7;
+  }
+  .cover{
+    background:linear-gradient(160deg, var(--blue-deep), var(--blue) 60%, var(--blue-light));
+    color:#fff;
+    padding:64px 24px 48px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .cover::after{
+    content:"";
+    position:absolute; inset:0;
+    background:repeating-linear-gradient(115deg, rgba(242,179,61,0.06) 0 2px, transparent 2px 40px);
+    pointer-events:none;
+  }
+  .cover-eyebrow{
+    font-size:13px; letter-spacing:4px; color:var(--gold); font-weight:700;
+    margin-bottom:14px; position:relative;
+  }
+  .cover h1{
+    font-size:34px; font-weight:800; margin-bottom:10px; position:relative;
+  }
+  .cover-sub{
+    font-size:15px; color:#DCE8F7; margin-bottom:28px; position:relative;
+  }
+  .cover-meta{
+    display:flex; justify-content:center; gap:10px; flex-wrap:wrap; position:relative;
+  }
+  .cover-meta-item{
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(242,179,61,0.4);
+    border-radius:20px;
+    padding:7px 16px;
+    font-size:13px;
+  }
+  .legend{
+    background:var(--card);
+    padding:16px 20px;
+    display:flex; gap:10px; flex-wrap:wrap; justify-content:center;
+    border-bottom:1px solid var(--line);
+    font-size:12px;
+  }
+  .legend-item{display:flex; align-items:center; gap:6px; color:var(--muted);}
+  .legend-dot{width:10px; height:10px; border-radius:3px; display:inline-block;}
+  .dot-fact{background:#0B2E5C;}
+  .dot-lore{background:#3E7FD6;}
+
+  .course-intro{padding:28px 20px; background:var(--card); border-bottom:8px solid var(--paper);}
+  .course-intro-inner{max-width:720px; margin:0 auto;}
+  .intro-message{
+    font-size:17px; font-weight:700; color:var(--blue-deep);
+    padding-left:14px; border-left:4px solid var(--gold);
+    margin-bottom:16px;
+  }
+  .intro-desc{font-size:14px; color:var(--ink); opacity:0.85;}
+
+  .tabs{
+    display:flex; position:sticky; top:0; z-index:50;
+    background:var(--card); border-bottom:2px solid var(--line);
+  }
+  .tab-btn{
+    flex:1; padding:14px; text-align:center; font-size:15px; font-weight:700;
+    color:var(--muted); background:none; border:none; cursor:pointer;
+    border-bottom:3px solid transparent;
+  }
+  .tab-btn.active{color:var(--blue-deep); border-bottom:3px solid var(--gold);}
+
+  .tab-panel{display:none; padding:20px; max-width:720px; margin:0 auto;}
+  .tab-panel.active{display:block;}
+
+  .notice-box{
+    background:#FFF6E0; border:1px solid var(--gold); border-radius:10px;
+    padding:14px 16px; font-size:13px; margin-bottom:20px; color:#7A5A0E;
+  }
+  .notice-box b{color:#8A6100;}
+
+  .sch-block{margin-bottom:6px;}
+  .sch-time{
+    font-size:13px; font-weight:800; color:var(--gold);
+    background:var(--blue-deep); display:inline-block;
+    padding:4px 12px; border-radius:14px; margin-bottom:8px;
+  }
+  .sch-body{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:18px; margin-bottom:22px; position:relative;
+  }
+  .sch-body::before{
+    content:""; position:absolute; left:-1px; top:0; bottom:0; width:4px;
+    background:var(--blue-light); border-radius:4px 0 0 4px;
+  }
+  .sch-place{font-size:18px; font-weight:800; color:var(--blue-deep); margin-bottom:6px;}
+  .sch-lead{font-size:13.5px; color:var(--muted); margin-bottom:14px;}
+
+  .btn-row{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:4px;}
+  .info-btn{
+    font-size:12.5px; font-weight:600; padding:7px 12px;
+    border-radius:8px; border:1px solid var(--line); background:var(--paper);
+    color:var(--blue-deep); cursor:pointer;
+  }
+  .info-btn.open{background:var(--blue-deep); color:#fff; border-color:var(--blue-deep);}
+  .info-body{
+    display:none; font-size:13.5px; padding:12px 4px 4px; color:var(--ink);
+  }
+  .info-body.open{display:block;}
+  .tip-box{
+    background:#E8F0FB; border-left:3px solid var(--blue-light);
+    padding:10px 12px; font-size:12.5px; border-radius:6px; margin-bottom:10px; color:var(--blue-deep);
+  }
+
+  .cost-table{
+    width:100%; border-collapse:collapse; margin:20px 0; font-size:13px;
+    background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden;
+  }
+  .cost-table th{background:var(--blue-deep); color:#fff; padding:10px; text-align:left;}
+  .cost-table td{padding:10px; border-top:1px solid var(--line);}
+
+  .db-item{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    margin-bottom:12px; overflow:hidden;
+  }
+  .db-item-header{
+    padding:14px 16px; font-size:14.5px; font-weight:700; color:var(--blue-deep);
+    cursor:pointer; display:flex; justify-content:space-between; align-items:center;
+  }
+  .db-item-header:after{content:"+"; color:var(--gold); font-size:18px;}
+  .db-item-header.open:after{content:"−";}
+  .db-item-body{display:none; padding:0 16px 16px;}
+  .db-item-body.open{display:block;}
+  .src-row{display:flex; gap:10px; margin-bottom:10px; align-items:flex-start;}
+  .src-tag{
+    flex-shrink:0; font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px;
+    color:#fff; white-space:nowrap; margin-top:2px;
+  }
+  .src-tag.fact{background:#0B2E5C;}
+  .src-tag.lore{background:#3E7FD6;}
+  .src-row p{font-size:13px; color:var(--ink);}
+
+  h2.section-h{font-size:16px; color:var(--blue-deep); margin:22px 0 12px; font-weight:800;}
+
+  .lunch-options{display:flex; flex-direction:column; gap:14px;}
+  .lunch-option{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:14px 16px;}
+  .lunch-name{font-size:15px; font-weight:800; color:var(--blue-deep); margin-bottom:4px;}
+  .lunch-food{font-size:12.5px; font-weight:700; color:var(--gold); background:rgba(62,127,214,0.08); display:inline-block; padding:3px 10px; border-radius:12px; margin-bottom:8px;}
+  .lunch-desc{font-size:13px; color:var(--ink); opacity:0.9;}
+  .lunch-note{font-size:12.5px; color:var(--muted); margin-top:10px; padding-top:10px; border-top:1px dashed var(--line);}
+
+  .hook-box{background:var(--ink); color:#fff; padding:22px 20px; text-align:center;}
+  .hook-eyebrow{font-size:12px; color:var(--gold); font-weight:700; letter-spacing:2px; margin-bottom:8px;}
+  .hook-line{font-size:16px; font-weight:700; line-height:1.6;}
+  .hook-sub{font-size:12.5px; color:#C9D9EC; margin-top:8px;}
+  .runtime-bar{display:flex; justify-content:center; gap:16px; background:var(--paper); padding:10px; font-size:12px; color:var(--muted); border-bottom:1px solid var(--line);}
+  .cta-box{background:var(--card); border:2px dashed var(--blue-light); border-radius:12px; padding:18px; margin-top:24px; font-size:13.5px; color:var(--ink);}
+  .cta-box b{color:var(--blue-deep);}
+  .priority{display:inline-block; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:5px; margin-right:6px; vertical-align:middle;}
+  .priority.must{background:#C0392B; color:#fff;}
+  .priority.nice{background:#F2B33D; color:#4A3300;}
+  .priority.bg{background:#D9E3F0; color:#0B2E5C;}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-eyebrow">고처사 직관여행 시리즈 · 축구 편</div>
+  <h1>울산 HD FC — 왕조의 파란 깃발</h1>
+  <div class="cover-sub">신정시장 국밥 한 그릇 → 고래뼈 지붕 아래 왕조의 역사 → "잘가세요" 떼창 → 문수 인근 저녁 골목</div>
+  <div class="cover-meta">
+    <div class="cover-meta-item">📍 울산문수축구경기장</div>
+    <div class="cover-meta-item">⚽ 울산 HD FC 홈경기</div>
+    <div class="cover-meta-item">🕐 경기시작 시각은 라운드별 확인 필요</div>
+    <div class="cover-meta-item">🍶 점심~저녁 코스</div>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><span class="legend-dot dot-fact"></span>정사</div>
+  <div class="legend-item"><span class="legend-dot dot-lore"></span>야사썰</div>
+</div>
+
+<div class="hook-box">
+  <div class="hook-eyebrow">🎬 콜드오픈 (촬영 시작 전 카메라 앞에서 먼저 던질 말)</div>
+  <div class="hook-line">"이 팀은 10년 넘게 '리버풀-울산'이라는 조롱을 들었습니다. 지금은 3연패 왕조입니다."</div>
+  <div class="hook-sub">→ 여기서 바로 점심으로 넘어가지 말고, "그 반전의 이야기를 오늘 순서대로 다 풀어보겠습니다" 한 마디를 붙인 뒤 STOP1으로 진입</div>
+</div>
+<div class="runtime-bar">
+  <span>⏱ 예상 총 러닝타임 8~10분</span>
+  <span>점심 2분 · 경기장 3분 · 경기 1분 · 저녁 2~3분</span>
+</div>
+
+<div class="course-intro">
+  <div class="course-intro-inner">
+    <div class="intro-message">"울준딱에서 왕조로" — 밥 먹고, 걷고, 축구 보고, 술 한 잔</div>
+    <div class="intro-desc">
+      울산 HD FC는 안양·서울과 달리 연고이전 갈등 서사는 없지만, 오랜 준우승 징크스("울준딱")를 극복하고 2022~2024년 리그 3연패를 달성한 "왕조" 서사를 가진 팀입니다. 점심은 울산 남구 대표 전통시장 신정시장에서 칼국수·국밥으로 시작해, 오후엔 반구대 암각화 고래뼈를 형상화한 문수경기장의 독특한 건축과 골키퍼 명가 계보를 돌아보고, 저녁 경기 관람 후에는 경기장 인근 상권에서 마무리합니다.<br><br>
+      ⚠️ 경기 시작 시각은 라운드마다 방송 편성에 따라 달라지므로, 이 코스의 시간 표기는 "몇 시"가 아니라 "몇 번째 순서"로 구성했습니다. 실제 진행 시에는 확정된 킥오프 시각 기준으로 앞뒤 일정을 역산해 배치하시면 됩니다.
+    </div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('sch')">📋 일정</button>
+  <button class="tab-btn" onclick="switchTab('db')">🗂 콘텐츠 DB</button>
+</div>
+
+<div id="panel-sch" class="tab-panel active">
+
+  <div class="notice-box">
+    <b>⚠️ 진행 전 확인사항</b><br>
+    · 경기 시작 시각은 K리그 공식 홈페이지(kleague.com)에서 라운드 발표 후 확정 — 사전 확정 금지<br>
+    · 신정시장~문수경기장 간 정확한 이동거리는 확인되지 않아 차량 이동 기본 전제 필요<br>
+    · 문수경기장 좌석수는 출처마다 다르게 표기됨(43,512~37,897석) — 안내 시 "약 4만 석 규모"로 뭉뚱그려 표현 권장<br>
+    · <b>우천취소 플랜B</b>: 경기 취소 시 STOP1(점심)·STOP2(경기장 외관·문수호수공원)까지는 그대로 진행 가능 — STOP3·4는 다음 방문으로 넘기거나, 저녁 상권만 먼저 당겨서 촬영
+  </div>
+
+  <!-- STOP 1 -->
+  <div class="sch-block">
+    <div class="sch-time">STOP 1 · 점심</div>
+    <div class="sch-body">
+      <div class="sch-place">점심 — 울산 특산음식</div>
+      <div class="sch-lead">남구의 칼국수·국밥 골목, 중구의 100년 넘은 곰장어골목</div>
+      <div class="lunch-options">
+        <div class="lunch-option">
+          <div class="lunch-name">🍜 칼국수 · 돼지국밥 · 만두 · 찐빵</div>
+          <div class="lunch-food">맛집거리: 신정시장(남구)</div>
+          <div class="lunch-desc">남구 월평로 47번길 7, 문수경기장과 같은 남구 관할. 30년 전통 칼국수·국밥 골목이 형성돼 있음. 아케이드 설치로 날씨 영향 없이 이용 가능.</div>
+        </div>
+        <div class="lunch-option">
+          <div class="lunch-name">🐟 곰장어</div>
+          <div class="lunch-food">맛집거리: 울산중앙전통시장(중구, 옛 옥교시장)</div>
+          <div class="lunch-desc">1922년 옥교시장으로 시작해 100년 넘은 역사. "곰장어골목"이 유명하고, 야시장(화~목 19~24시, 금~일 19시~새벽1시)도 상설 운영. 중구 소재라 신정시장보다 문수경기장에서 더 멀 가능성 있음.</div>
+        </div>
+      </div>
+      <div class="lunch-note">⚠️ 두 시장 모두 문수경기장까지의 정확한 이동거리는 확인되지 않았습니다 — 차량 이동 전제로 코스를 짜는 것이 안전합니다. 야시장까지 보고 싶다면 울산중앙전통시장이 저녁형 콘텐츠로도 적합합니다.</div>
+    </div>
+  </div>
+
+  <!-- STOP 2 -->
+  <div class="sch-block">
+    <div class="sch-time">STOP 2 · 오후</div>
+    <div class="sch-body">
+      <div class="sch-place">울산문수축구경기장 — 경기장의 매력 돌아보기</div>
+      <div class="sch-lead">반구대 암각화 고래뼈를 형상화한 지붕, 왕조의 역사가 쌓인 "빅 크라운"</div>
+      <div class="btn-row">
+        <button class="info-btn" onclick="toggleInfo(this)">📍 기본정보</button>
+        <button class="info-btn" onclick="toggleInfo(this)">💬 포인트</button>
+        <button class="info-btn" onclick="toggleInfo(this)">📜 이야기</button>
+        <button class="info-btn" onclick="toggleInfo(this)">🎬 촬영포인트</button>
+      </div>
+      <div class="info-body">
+        남구 옥동 소재, 애칭 "빅 크라운". 개장 당시 명칭은 "문수월드컵경기장"(약칭 문수W·문수구장). 37,897석(2016년 좌석 전면 교체 이전에는 43,554석 — 표기가 다른 이유는 시점 차이로 확인됨, 좌석 수 자체가 바뀐 것).
+      </div>
+      <div class="info-body">이 구장은 "건축 자체가 지역 문화유산을 품고 있다"는 각도로 풀면 좋습니다 — 반구대 암각화는 국보급 문화유산이라, 축구장 지붕에 그 형상을 담았다는 사실만으로도 스토리텔링 가치가 높습니다.</div>
+      <div class="tip-box">💡 가이드 포인트: "울준딱"에서 "왕조"로 넘어온 서사를 여기서 풀면 좋습니다 — 오랜 준우승의 한을 걷어낸 팀이라는 스토리가 방문객에게 감정적으로 와닿습니다.</div>
+      <div class="info-body">
+        <b>둘러볼 수 있는 것들</b><br>
+        <span style="color:#0B2E5C; font-weight:700;">[정사]</span> 지붕 구조 관찰 — 울주 대곡리 반구대 암각화의 고래뼈대 형상화 철골 트러스, 신라 금관 형상화 기둥<br>
+        <span style="color:#0B2E5C; font-weight:700;">[정사]</span> 문수호수공원 산책 — 경기 없는 날에도 데이트 코스로 소개될 만큼 조경이 잘 갖춰짐<br>
+        <span style="color:#0B2E5C; font-weight:700;">[정사]</span> 부속시설: 국제규격 수영장(다이빙대 포함), 웨딩홀, 풋살장 — 이 중 수익이 나는 건 웨딩홀뿐이라고 알려져 있으나, 실제 재무 상세는 확인 안 됨<br>
+        <span style="color:#0B2E5C; font-weight:700;">[정사]</span> UHD SHOP(팬 페스타 팝업스토어 형태로 운영, 상시 여부는 확인 필요) — 마스코트 "미타" 굿즈<br>
+        <span style="color:#0B2E5C; font-weight:700;">[정사]</span> 문수야구장·문수체육관도 바로 인접 — 울산 스포츠타운 전체를 함께 둘러볼 수 있는 동선<br>
+        <span style="color:#0B2E5C; font-weight:700;">[정사]</span> 지하 2층·지상 3층 구조, 그라운드를 지면보다 낮게 파고 그 둘레에 관중석을 세운 "성큰 보울(Sunken Bowl)" 방식 — 출입구에서 좌석까지 동선은 짧아지지만 잔디 통풍·일조에는 불리한 구조<br>
+        <span style="color:#0B2E5C; font-weight:700;">[정사]</span> 스탠드 골조 공사에 국내 최초로 프리캐스트 콘크리트(PC) 공법을 도입해 공사기간을 단축, 2002월드컵 개최 경기장 중 가장 먼저 완공됐습니다<br>
+        <span style="color:#0B2E5C; font-weight:700;">[정사]</span> 준공 당시 관중석은 4개 면에 각각 처용설화 속 처용신의 옷 색(빨강·파랑·초록·노랑)을 반영해 구역을 나눴습니다 — 지금은 리모델링을 거치며 팀컬러인 파란색 위주로 점차 바뀌는 중입니다<br>
+        <span style="color:#0B2E5C; font-weight:700;">[정사]</span> UEFA 스타디움 카테고리4 기준 충족 시설로 평가되며, 구조적 약점에도 잔디 관리 수준은 K리그 최상위권으로 알려짐. 2016년 1층 전 좌석을 교체하며 좌석 색을 팀컬러(파란색)로 통일, 2017년 조명을 LED로 전면 교체, 2019년 하반기 잔디·스프링클러 전면 교체, 2021~2022년 2층(약 13,481석) 교체, 2024~2025년 3층(약 15,694석) 교체<br>
+        <span style="color:#3E7FD6; font-weight:700;">[야사썰]</span> 그린벨트 부지에 지어져 별도 수익시설 확보가 어려워 만년 적자에 시달린다는 평가가 있고, 한때 3층부를 유스호스텔로 개조하는 방안이 논의됐으나 이후 철회된 것으로 파악됩니다(최종 결과는 확인 안 됨).<br><br>
+        <span style="color:#0B2E5C; font-weight:700;">[정사]</span> 1998.12 착공(당초 47억 원 규모 육상트랙 종합운동장으로 설계됐다가 대한축구협회 권고로 축구전용구장으로 변경, 총공사비 1,514억 원 투입), 개장 경기는 2001.4.28 브라질 보타포구전, 정식 완공은 2001.6.30(2002월드컵 경기장 중 최초 완공). 2001 컨페더레이션스컵, 2002월드컵(8강 독일-미국 등), 2002 부산아시안게임을 개최한 국제대회 이력을 보유합니다. 문수구장 이전 울산의 홈구장은 시내 중심가에 있던 울산공설운동장이었습니다 — 즉 클럽 입장에서는 "인천/경기→강원→울산"으로 이어진 연고이전과는 별개로, 울산 정착 후에도 "공설운동장→문수구장"이라는 홈구장 자체의 이전을 한 차례 더 거친 셈입니다.<br><br>
+        <span style="color:#3E7FD6; font-weight:700;">[야사썰]</span> 개장 직후(2001년) 그라운드가 지표면보다 낮고 지붕이 87% 덮여 통풍·일조량 부족으로 잔디가 고사, 한 달간 홈경기를 울산공설운동장으로 옮겨 치른 이력이 있습니다. 개장 당일 비가 약간 내렸는데도 곳곳에 물이 새 부실 시공 의혹이 제기됐던 일화도 있습니다. 문수구장이 시내 중심가보다 외곽에 위치해 있어, 이전(울산공설운동장) 대비 접근성이 떨어졌다는 평가가 팬들 사이에서 꾸준히 나옵니다.<br><br>
+        <span style="color:#3E7FD6; font-weight:700;">[야사썰]</span> 지붕이 고래뼈를 형상화했다는 점 때문에 일부 팬들 사이에서는 경기장을 "고래뼈 구장"이라는 애칭으로 부르기도 한다고 전해지나, 공식적으로 통용되는 별칭은 아니며 "빅 크라운"이 정식 애칭입니다.
+      </div>
+      <div class="info-body">지붕 트러스 구조가 잘 드러나는 로우앵글, 문수호수공원 산책로, UHD SHOP 굿즈 진열이 좋은 소재입니다.</div>
+    </div>
+  </div>
+
+  <!-- STOP 3 -->
+  <div class="sch-block">
+    <div class="sch-time">STOP 3 · 경기 관람</div>
+    <div class="sch-body">
+      <div class="sch-place">킥오프 — 촬영 컷 위주로 짧게</div>
+      <div class="sch-lead">경기 내용은 매번 다르므로 고정 스크립트 없이 촬영 컷 리스트로만 운용</div>
+      <div class="btn-row">
+        <button class="info-btn" onclick="toggleInfo(this)">🎬 촬영 컷 리스트</button>
+        <button class="info-btn" onclick="toggleInfo(this)">💬 포인트</button>
+      </div>
+      <div class="info-body">
+        ⚠️ 이 구간은 상대팀·경기 내용에 따라 매번 달라져 고정 콘텐츠로 짤 수 없음 — 아래는 편집 시 최소한으로 확보할 촬영 컷 체크리스트(합쳐서 편집본 약 1분 내외 예상):<br><br>
+        ① 선수 입장 컷 (터널 통과, 라인업)<br>
+        ② 킥오프 순간 컷<br>
+        ③ 응원 전경 컷 (처용전사 골대 뒤 구역, 걸개)<br>
+        ④ 경기 장면 몇 컷 (하이라이트성, 골 장면이 있으면 최우선)<br>
+        ⑤ 본인 리액션 컷 2~3개 (환호·아쉬움 등 감정 위주)<br>
+        ⑥ 종료 휘슬·결과 확정 순간 컷
+      </div>
+      <div class="info-body">울산이 이기고 있는 상황이라면 "잘가세요"(홈 승리 시) 떼창 타이밍을 놓치지 말 것 — K리그 최고의 밉상 응원가로 유명해 리액션 컷으로도 재미있는 장면이 나옵니다. 나머지는 현장에서 애드리브로 판단하면 됩니다.</div>
+    </div>
+  </div>
+
+  <!-- STOP 4 -->
+  <div class="sch-block">
+    <div class="sch-time">STOP 4 · 저녁</div>
+    <div class="sch-body">
+      <div class="sch-place">경기장 인근 상권</div>
+      <div class="sch-lead">이름난 거리는 아니지만, 다이닝코드 기준 900곳 이상이 집계되는 실제 밀집 지역</div>
+      <div class="btn-row">
+        <button class="info-btn" onclick="toggleInfo(this)">📍 기본정보</button>
+        <button class="info-btn" onclick="toggleInfo(this)">💬 포인트</button>
+        <button class="info-btn" onclick="toggleInfo(this)">📜 이야기</button>
+        <button class="info-btn" onclick="toggleInfo(this)">🎬 촬영포인트</button>
+      </div>
+      <div class="info-body">다이닝코드 "울산문수축구경기장" 카테고리에 900곳 이상이 집계될 만큼 실제 밀집도는 낮지 않습니다. 수제비·경양식·브런치카페·이자카야·밀면칼국수·한정식 등 스펙트럼이 다양하다는 점이 확인됩니다. ⚠️ 다만 구체적 상호별 정확한 도보거리·평점은 다이닝코드 집계 기준으로, 직접 답사로 검증하는 것이 안전합니다.</div>
+      <div class="info-body">장생포 고래고기·언양불고기 같은 "울산 특산음식"은 문수경기장에서 거리가 있어(각각 남구 장생포동, 울주군 언양읍) 당일 코스로 묶기엔 무리가 있습니다. 경기 후 저녁은 이 특산음식보다 경기장 인근 상권으로 현실적으로 접근하는 게 맞습니다.</div>
+      <div class="tip-box">💡 가이드 포인트: "울산 하면 고래고기·언양불고기가 유명하지만, 문수경기장에서는 거리가 있어 오늘은 경기장 바로 근처에서 해결한다"는 식으로 기대치를 먼저 조정해주면 좋습니다.</div>
+      <div class="info-body"><span style="color:#3E7FD6; font-weight:700;">[야사썰]</span> 문수경기장은 1990년대까지 홈구장이던 울산공설운동장(시내 중심가)보다 접근성이 떨어진다는 평가가 있어, 이 때문에 경기장 자체 인근 상권의 형성 배경도 시내 중심 상권(삼산동)과는 결이 다릅니다.</div>
+      <div class="info-body">경기 직후 유니폼 입은 팬들이 저녁 상권으로 흩어지는 모습, 경기장 조명탑이 배경으로 보이는 야경 컷이 좋은 마무리 장면입니다.</div>
+    </div>
+  </div>
+
+  <table class="cost-table">
+    <tr><th>항목</th><th>예상 비용(1인)</th></tr>
+    <tr><td>점심 (신정시장 칼국수·국밥)</td><td>8,000~12,000원</td></tr>
+    <tr><td>경기 입장권</td><td>좌석 등급별 상이 — kleague 티켓 확인</td></tr>
+    <tr><td>구장 내 간식·굿즈(선택)</td><td>5,000~20,000원</td></tr>
+    <tr><td>저녁 (경기장 인근)</td><td>15,000~30,000원</td></tr>
+  </table>
+
+  <div class="cta-box">
+    <b>🎬 클로징 멘트 (촬영 마무리, 매 영상 반복 사용)</b><br>
+    "오늘은 왕조의 파란 깃발, 울산 HD FC였습니다. 다음 고처사 직관여행은 어디로 갈지, 아래 댓글로 미리 신청받겠습니다 — 구독하고 기다려주세요."<br><br>
+    <b>다음 편 예고 한 줄</b>: "다음은 관중석과 그라운드 거리 1m, 인천 유나이티드입니다." (실제로는 완성된 다음 순번 구단명으로 교체)
+  </div>
+
+</div>
+
+<div id="panel-db" class="tab-panel">
+
+  <h2 class="section-h">🗂 구단사 — 세 번의 연고이전과 왕조</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>창단과 세 차례 연고이전 (1983~1990)</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>1983.12.6 창단식, "현대 호랑이 축구단"으로 K리그 4번째 구단 출범(모기업 현대자동차). 창단 당시 연고지는 인천·경기 지역이었고, 허정무·최강희 등을 영입한 호화군단으로 출발했습니다. 1987년 광역연고제 시행으로 강원도로 이전, 1989년 도시연고제 발표 후 1990년 모기업 소재지인 울산으로 재이전했습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>인천/경기 → 강원 → 울산으로 이어지는 세 차례 연고이전은 서울-안양 케이스처럼 팬 갈등이 격화된 사례는 확인되지 않습니다 — 정착 이전이라 지역 팬덤이 두텁게 형성되기 전이었던 것으로 추정되나, 당시 팬 반응 자료는 추가 확인이 필요합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>울산 정착과 모기업 이관</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>1991년 차범근 감독 부임 첫 해 준우승, 1994년 정몽규(현 대한축구협회 회장)가 구단주로 부임했습니다. 1996년 K리그 창단 첫 우승을 달성했습니다. 1998년 현대그룹 지배구조 개편으로 운영주체가 현대자동차에서 현대중공업으로 이관됐고, 이후 "왕자의 난"으로 현대자동차가 계열분리되며 울산과 현대자동차의 관계는 완전히 단절됐습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>1994년 창단된 전북 다이노스가 1997년부터 현대자동차 직영이 되며 "전북 현대 다이노스"가 됐습니다 — 한때 울산과 전북이 같은 현대자동차 그룹 산하였던 역사가 현재 "현대가 더비"의 배경이 됩니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>전성기와 침체기, 그리고 "울산 왕조"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2005년 두 번째 K리그 우승, 2012년 창단 첫 AFC 챔피언스리그 우승(사우디 알아흘리 결승 3-0 무패 우승), 2017년 K리그 최초 통산 500승과 창단 34년 만의 첫 FA컵 우승을 달성했습니다. 2019년 김광국 이사 부임 이후 투자 확대로 반등이 시작돼, 2020년 두 번째 AFC 챔피언스리그 우승, 2022년 K리그 최초 통산 600승과 17년 만의 리그 우승, 2023~2024년 리그 2연패·3연패를 달성했습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>2000년대 후반~2010년대 초중반은 "칙칙한 팀컬러, 촌스러운 굿즈, 재미없는 수비축구"라는 이미지로 공짜표를 뿌려도 관중이 적을 정도로 인기가 저조했던 시기로, 구단 스스로도 인정하는 흑역사입니다. 2011~2019년은 "리준딱"(압도적이다 막판에 무너지는 패턴)이라는 자조적 표현이 쓰였으나, 이후 왕조를 이루며 이 이미지에서 완전히 탈피했습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>2023년 구단명·엠블럼 전면 교체</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2023.12.13 모기업 현대중공업의 HD현대 사명 변경에 따라 "울산 현대 축구단"에서 "울산 HD FC"로 구단명·엠블럼을 전면 교체했습니다. 기존 방패형 엠블럼 틀은 유지하되 삼각형·사선을 활용한 역동적 디자인으로 재해석했고, 슬로건은 "Succeeding The Dynasty, Be The Real King of K League"입니다. 마스코트 호랑이는 이미 2008년 개명 때 공식 명칭에서 빠졌으나 캐릭터 자체는 유지되고 있습니다.</p></div>
+      <div class="src-row"><span class="src-tag fact">정사</span><p>구단 공식 타이틀: K리그1 4회 우승(1996, 2005, 2022, 2023), 리그 최다 준우승 10회, FA컵 1회 우승(2017), AFC 챔피언스리그 2회 무패 우승(2012, 2020, 아시아 유일).</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority bg">⚪ 배경지식</span>HD현대스포츠와 김광국</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>모기업은 HD현대스포츠(舊 현대중공업). 현 대표 김광국은 2019년 부임 이후 투자 확대를 이끌며 "울산 왕조"의 실질적 설계자로 평가받습니다. 정몽규(현 대한축구협회 회장)가 1994~1996년 구단주로 재임한 이력도 있습니다. 2017 대한민국 스포츠산업대상 최우수상(장관상)을 수상했으며, 마케팅팀의 경기분석 콘텐츠·포스터 퀄리티가 타 구단 대비 높다는 평가를 받아왔습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>2022 현대가 더비 최다관중 기록</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2022.10.8 현대가 더비(전북전)에서 20,058명으로 그해 K리그1 최다관중을 기록했고, 2023 개막전 현대가 더비에는 28,039명이 입장했습니다.</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 마스코트·상징</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>마스코트 "미타"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>마스코트 "미타"는 예로부터 호랑이 서식지로 알려진 울산 남목(南牧) 출신 설정의 호랑이 캐릭터로, "아름다울 미(美)"+"타이거(Tiger)"에서 이름을 따왔습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority bg">⚪ 배경지식</span>유니폼 변천사 — "충격과 공포"의 1999년</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>1984 창단 시즌은 붉은색 홈 유니폼(현재의 파란색과 정반대)이었고, 1990 울산 이전 시즌부터 현대자동차의 파란색을 차용해 "울산=파란색" 정체성이 시작됐습니다. 1999년 운영사 변경(현대중공업)을 알리기 위해 유니폼·엠블럼·마스코트를 노란색/검은색 세로줄무늬로 대대적으로 교체했습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>1999년 디자인은 팬들 사이에서 "충격과 공포"라는 반응이 나올 정도로 논란이 컸던 것으로 회자되는데, 이후 구단이 이 디자인을 레트로 유니폼으로 재발매한 이력도 있습니다.</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 응원문화</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>서포터즈 "처용전사"와 시그니처 응원가</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>울산 지역 설화 속 인물 "처용"에서 이름을 딴 서포터즈로, 지역 정체성을 반영합니다. 전·후반 킥오프 직후 "승리의 푸른 깃발"로 서포팅을 개시합니다(2019년 이후 "별이 되어"가 먼저 나오기도 함).</p></div>
+      <div class="src-row"><span class="src-tag fact">정사</span><p><b>"잘가세요"/"잘있어요"</b> — 울산의 시그니처 응원가이자 K리그 최고의 "밉상 응원가"로 유명합니다. 홈 승리 시 "잘가세요", 원정 승리 시 "잘있어요"로 구분해 부르며, 승리가 확실해진 시점부터 경기 종료 후 뒤풀이까지 이어 부르는 게 특징입니다. 2012 AFC챔피언스리그 결승 3-0 확정 시점에 4만 관중이 떼창한 장면이 대표적이며, KBO(두산 베어스 팬)에서도 차용해 부른 사례가 있을 만큼 파급력이 큽니다. 2026년 팬 투표에서 "최애 응원가 1위"로 재확인됐습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>팀별 안티콜도 있습니다 — 포항전 "저기 고철놈"(동해안더비 전용), 전북전 "매수렐레"(오오렐레 개사) 등. 연고이전 이력이 없는 팀 특성상 울산은 "북패/남패" 같은 멸칭 대상에서 제외됩니다.</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 라이벌리</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>포항 스틸러스 — "동해안 더비"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>K리그 최고(最古) 더비 중 하나로, FIFA가 슈퍼매치(서울-수원)와 함께 K리그 공식 더비매치로 인정합니다. "포항의 창 vs 울산의 방패"로 비유되며, 1998년 플레이오프에서 국내 프로축구 최초 골키퍼 득점(김병지)이 나온 경기로도 유명합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>전북 현대 모터스 — "현대가 더비"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>과거 울산(현대자동차 계열)과 전북(1997년부터 현대자동차 직영)이 한때 같은 그룹 산하였던 역사에서 유래합니다. 2019년 이후 양 팀이 우승 경쟁을 벌이며 급격히 라이벌 의식이 고조됐고, 2022.10.8 문수구장 경기가 사실상 우승 확정 명경기로 꼽힙니다(17년 만의 우승 발판). 2023년 아마노 준의 전북 이적을 계기로 더 뜨거워졌습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority bg">⚪ 배경지식</span>FC서울·대구FC — 신흥 라이벌</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>2019년 이후 울산 흥행 급성장과 서울의 상대적 침체가 겹치며 신흥 라이벌 구도가 형성됐습니다. 이청용(2020)·박주영(2022) 등 서울 출신 스타들이 울산으로 이적하며 화제가 됐으나, 선수 교류가 잦아 팬덤 간 큰 마찰은 없는 편입니다. 대구FC는 전력 차가 커서 정식 라이벌로 보기엔 무리가 있으나, 중요한 길목마다 울산의 발목을 잡는 경우가 잦아 "까다로운 팀"으로 인식됩니다. 2021년 마지막 라운드 대구 원정 팬들이 승부와 무관하게 전북 응원가를 부르며 조롱한 사건으로 감정이 악화된 바 있습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>⚠️ 수원 삼성·대전 하나 시티즌과의 관계성은 언급되나 세부 배경은 확인하지 못했습니다.</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 레전드·인물</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>김현석 — "가물치"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>1990~1999년, 2001~2003년 소속(통산 371경기 110골 54도움), 구단 통산 최다 득점자입니다. 1996년 K리그 우승·MVP, 1997년 득점왕을 차지했습니다. 은퇴 후 울산 코치·울산대 감독·강릉시민축구단 감독·충남아산 감독을 역임했습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>지치지 않는 체력과 끈질기게 골을 만들어내는 집념에서 "가물치"라는 별명을 얻었고, "울산 그 자체"로 회자되는 선수입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>김병지 — 골키퍼 명가의 시작</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>1992~2000년 소속(통산 223경기), 1996년 K리그 첫 우승 주전 골키퍼였습니다. 1998년 K리그 플레이오프 포항전에서 한국 프로축구 역사상 최초로 골키퍼 헤더 필드골을 기록했습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>독특한 꽁지머리 헤어스타일에서 "꽁병지"로 불렸습니다. 은퇴 후 해설위원·유튜버로 활동했고, 현재 강원FC 대표이사로 재직 중입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>유상철 — 올라운더의 전설</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>1994~1998년, 2002~2003년, 2005~2006년 소속(통산 142경기 37골 9도움). K리그 우승 2회(1996, 2005), 1998년에는 공격수로 변신해 득점왕을 차지하는 등 미드필더·수비수·공격수를 모두 소화하는 올라운더로 K리그 베스트 11에 4회 선정됐습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>넓은 안목과 다재다능함에서 "유비"로 불렸습니다. 은퇴 후 대전·전남·인천 감독을 거쳐, 2019년 인천 감독 재임 중 췌장암 투병 속에서도 K리그1 잔류를 이끌었으나 2021년 별세했습니다. 울산 팬들에게도 여전히 기억되는 레전드입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority bg">⚪ 배경지식</span>신태용 — 짧았던 인연</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2005년 선수 계약을 맺었으나 경기 출전 없이 은퇴해, 울산에서의 선수 경력은 사실상 없습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>"그라운드의 여우"라는 별명은 성남 일화 시절에 붙은 것으로, 울산 시절 전용 별칭은 확인되지 않습니다. 이후 성남 감독, 국가대표팀 감독(2018 러시아월드컵), 인도네시아 국가대표팀 감독을 지냈습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>골키퍼 명가 — 최인영에서 조현우까지</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>최인영-김병지-서동명-김영광-김승규-조현우로 이어지는 역대 주전 골키퍼 전원이 국가대표에 발탁된 "골키퍼 명가" 계보로 유명하며, 조현우는 2024년 K리그 MVP를 수상했습니다.</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 이슈·해프닝</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>"울준딱"에서 왕조로</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>2011~2019년 "리준딱"(리버풀-울산, 압도적이다 막판에 무너지는 패턴을 빗댄 자조적 표현)으로 불리던 시절이 있었으나, 오랜 준우승 징크스를 극복하고 왕조를 이룬 서사 구조는 팬들에게 매력적인 스토리텔링 소재입니다. 2022~2024년 "울산 왕조" 시기에는 현대백화점 울산점 팝업스토어(UHD SHOP) 등 도심 팬 페스타가 성황을 이루며 지역 상권과 결합된 팬 문화가 확립됐습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>3층 좌석 색상 정치색 논란 (2024~2025)</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2024년 말 울산시가 노후화된 문수경기장 3층 관람석(약 15,694석)을 교체하며, 팀컬러인 파란색 대신 하단은 파랑·상단은 빨강으로 이어지는 그러데이션 디자인을 적용하겠다고 밝혔습니다. 서포터즈 "처용전사"와 시민들이 "울산은 단 한 번도 붉은 적이 없다"며 반발했고, 시의회 일부 의원도 "시장의 마음이 아니라 팬들의 마음을 담아 달라"고 촉구했습니다. 논란 끝에도 교체는 진행돼 2025년 초 3층 좌석은 적색이 두드러지는 형태로 완료됐고, 이후 시의회에서 "전문가 자문을 거쳤다"던 시 측 설명의 증빙 자료가 없다는 지적이 추가로 제기됐습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>울산시 측은 "청색과 축구의 역동성을 고려한 난색의 조합일 뿐 정치적 의도는 없다"고 해명했으나, 당시 시장 취임 이후 시 행사·홍보물에 빨간색이 자주 쓰인다는 점과 맞물려 "경기장에 정치색을 입히려 한다"는 의혹이 쉽게 가라앉지 않았습니다.</p></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(id){
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+  document.getElementById('panel-'+id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  var tabsEl = document.querySelector('.tabs');
+  window.scrollTo({top: tabsEl.offsetTop, behavior:'smooth'});
+}
+function toggleInfo(btn){
+  var btnRow = btn.parentElement;
+  var buttons = Array.prototype.slice.call(btnRow.querySelectorAll('.info-btn'));
+  var idx = buttons.indexOf(btn);
+  var schBody = btnRow.parentElement;
+  var bodies = schBody.querySelectorAll('.info-body');
+  var target = bodies[idx];
+  var wasOpen = target.classList.contains('open');
+  buttons.forEach(function(b){b.classList.remove('open');});
+  bodies.forEach(function(b){b.classList.remove('open');});
+  if(!wasOpen){
+    btn.classList.add('open');
+    target.classList.add('open');
+  }
+}
+function toggleDB(header){
+  var body = header.nextElementSibling;
+  header.classList.toggle('open');
+  body.classList.toggle('open');
+}
+</script>
+
+</body>
+</html>

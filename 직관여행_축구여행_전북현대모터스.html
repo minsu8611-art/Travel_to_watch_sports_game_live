@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>고처사 직관여행 — 축구 · 전북 현대 모터스 편</title>
+<style>
+  :root{
+    --green-deep:#0F3D22;
+    --green:#1B6B3A;
+    --green-light:#4FA968;
+    --gold:#E8C547;
+    --ink:#151C16;
+    --paper:#F6F9F6;
+    --card:#FFFFFF;
+    --line:#DCE8DE;
+    --muted:#6B7E70;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Pretendard','Noto Sans KR',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.7;
+  }
+  .cover{
+    background:linear-gradient(160deg, var(--green-deep), var(--green) 60%, var(--green-light));
+    color:#fff;
+    padding:64px 24px 48px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .cover::after{
+    content:"";
+    position:absolute; inset:0;
+    background:repeating-linear-gradient(115deg, rgba(232,197,71,0.06) 0 2px, transparent 2px 40px);
+    pointer-events:none;
+  }
+  .cover-eyebrow{
+    font-size:13px; letter-spacing:4px; color:var(--gold); font-weight:700;
+    margin-bottom:14px; position:relative;
+  }
+  .cover h1{
+    font-size:34px; font-weight:800; margin-bottom:10px; position:relative;
+  }
+  .cover-sub{
+    font-size:15px; color:#DCEEE0; margin-bottom:28px; position:relative;
+  }
+  .cover-meta{
+    display:flex; justify-content:center; gap:10px; flex-wrap:wrap; position:relative;
+  }
+  .cover-meta-item{
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(232,197,71,0.4);
+    border-radius:20px;
+    padding:7px 16px;
+    font-size:13px;
+  }
+  .legend{
+    background:var(--card);
+    padding:16px 20px;
+    display:flex; gap:10px; flex-wrap:wrap; justify-content:center;
+    border-bottom:1px solid var(--line);
+    font-size:12px;
+  }
+  .legend-item{display:flex; align-items:center; gap:6px; color:var(--muted);}
+  .legend-dot{width:10px; height:10px; border-radius:3px; display:inline-block;}
+  .dot-fact{background:#0F3D22;}
+  .dot-lore{background:#4FA968;}
+
+  .course-intro{padding:28px 20px; background:var(--card); border-bottom:8px solid var(--paper);}
+  .course-intro-inner{max-width:720px; margin:0 auto;}
+  .intro-message{
+    font-size:17px; font-weight:700; color:var(--green-deep);
+    padding-left:14px; border-left:4px solid var(--gold);
+    margin-bottom:16px;
+  }
+  .intro-desc{font-size:14px; color:var(--ink); opacity:0.85;}
+
+  .tabs{
+    display:flex; position:sticky; top:0; z-index:50;
+    background:var(--card); border-bottom:2px solid var(--line);
+  }
+  .tab-btn{
+    flex:1; padding:14px; text-align:center; font-size:15px; font-weight:700;
+    color:var(--muted); background:none; border:none; cursor:pointer;
+    border-bottom:3px solid transparent;
+  }
+  .tab-btn.active{color:var(--green-deep); border-bottom:3px solid var(--gold);}
+
+  .tab-panel{display:none; padding:20px; max-width:720px; margin:0 auto;}
+  .tab-panel.active{display:block;}
+
+  .notice-box{
+    background:#FFF8DC; border:1px solid var(--gold); border-radius:10px;
+    padding:14px 16px; font-size:13px; margin-bottom:20px; color:#6B5A0E;
+  }
+  .notice-box b{color:#8A6100;}
+
+  .sch-block{margin-bottom:6px;}
+  .sch-time{
+    font-size:13px; font-weight:800; color:var(--gold);
+    background:var(--green-deep); display:inline-block;
+    padding:4px 12px; border-radius:14px; margin-bottom:8px;
+  }
+  .sch-body{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:18px; margin-bottom:22px; position:relative;
+  }
+  .sch-body::before{
+    content:""; position:absolute; left:-1px; top:0; bottom:0; width:4px;
+    background:var(--green-light); border-radius:4px 0 0 4px;
+  }
+  .sch-place{font-size:18px; font-weight:800; color:var(--green-deep); margin-bottom:6px;}
+  .sch-lead{font-size:13.5px; color:var(--muted); margin-bottom:14px;}
+
+  .btn-row{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:4px;}
+  .info-btn{
+    font-size:12.5px; font-weight:600; padding:7px 12px;
+    border-radius:8px; border:1px solid var(--line); background:var(--paper);
+    color:var(--green-deep); cursor:pointer;
+  }
+  .info-btn.open{background:var(--green-deep); color:#fff; border-color:var(--green-deep);}
+  .info-body{
+    display:none; font-size:13.5px; padding:12px 4px 4px; color:var(--ink);
+  }
+  .info-body.open{display:block;}
+  .tip-box{
+    background:#EAF3EC; border-left:3px solid var(--green-light);
+    padding:10px 12px; font-size:12.5px; border-radius:6px; margin-bottom:10px; color:var(--green-deep);
+  }
+
+  .cost-table{
+    width:100%; border-collapse:collapse; margin:20px 0; font-size:13px;
+    background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden;
+  }
+  .cost-table th{background:var(--green-deep); color:#fff; padding:10px; text-align:left;}
+  .cost-table td{padding:10px; border-top:1px solid var(--line);}
+
+  .db-item{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    margin-bottom:12px; overflow:hidden;
+  }
+  .db-item-header{
+    padding:14px 16px; font-size:14.5px; font-weight:700; color:var(--green-deep);
+    cursor:pointer; display:flex; justify-content:space-between; align-items:center;
+  }
+  .db-item-header:after{content:"+"; color:var(--gold); font-size:18px;}
+  .db-item-header.open:after{content:"−";}
+  .db-item-body{display:none; padding:0 16px 16px;}
+  .db-item-body.open{display:block;}
+  .src-row{display:flex; gap:10px; margin-bottom:10px; align-items:flex-start;}
+  .src-tag{
+    flex-shrink:0; font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px;
+    color:#fff; white-space:nowrap; margin-top:2px;
+  }
+  .src-tag.fact{background:#0F3D22;}
+  .src-tag.lore{background:#4FA968;}
+  .src-row p{font-size:13px; color:var(--ink);}
+
+  h2.section-h{font-size:16px; color:var(--green-deep); margin:22px 0 12px; font-weight:800;}
+
+  .lunch-options{display:flex; flex-direction:column; gap:14px;}
+  .lunch-option{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:14px 16px;}
+  .lunch-name{font-size:15px; font-weight:800; color:var(--green-deep); margin-bottom:4px;}
+  .lunch-food{font-size:12.5px; font-weight:700; color:var(--gold); background:rgba(79,169,104,0.1); display:inline-block; padding:3px 10px; border-radius:12px; margin-bottom:8px;}
+  .lunch-desc{font-size:13px; color:var(--ink); opacity:0.9;}
+  .lunch-note{font-size:12.5px; color:var(--muted); margin-top:10px; padding-top:10px; border-top:1px dashed var(--line);}
+
+  .hook-box{background:var(--ink); color:#fff; padding:22px 20px; text-align:center;}
+  .hook-eyebrow{font-size:12px; color:var(--gold); font-weight:700; letter-spacing:2px; margin-bottom:8px;}
+  .hook-line{font-size:16px; font-weight:700; line-height:1.6;}
+  .hook-sub{font-size:12.5px; color:#D0E4D6; margin-top:8px;}
+  .runtime-bar{display:flex; justify-content:center; gap:16px; background:var(--paper); padding:10px; font-size:12px; color:var(--muted); border-bottom:1px solid var(--line);}
+  .cta-box{background:var(--card); border:2px dashed var(--green-light); border-radius:12px; padding:18px; margin-top:24px; font-size:13.5px; color:var(--ink);}
+  .cta-box b{color:var(--green-deep);}
+  .priority{display:inline-block; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:5px; margin-right:6px; vertical-align:middle;}
+  .priority.must{background:#C0392B; color:#fff;}
+  .priority.nice{background:#E8C547; color:#4A3300;}
+  .priority.bg{background:#DCE8DE; color:#0F3D22;}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-eyebrow">고처사 직관여행 시리즈 · 축구 편</div>
+  <h1>전북 현대 모터스 — 녹색전사의 전주성</h1>
+  <div class="cover-sub">콩나물국밥 한 그릇 → 합죽선을 형상화한 전주성 → 녹색 함성 → 반월동 저녁 골목</div>
+  <div class="cover-meta">
+    <div class="cover-meta-item">📍 전주월드컵경기장(전주성)</div>
+    <div class="cover-meta-item">⚽ 전북 현대 모터스 홈경기</div>
+    <div class="cover-meta-item">🕐 경기시작 시각은 라운드별 확인 필요</div>
+    <div class="cover-meta-item">🍶 점심~저녁 코스</div>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><span class="legend-dot dot-fact"></span>정사</div>
+  <div class="legend-item"><span class="legend-dot dot-lore"></span>야사썰</div>
+</div>
+
+<div class="hook-box">
+  <div class="hook-eyebrow">🎬 콜드오픈 (촬영 시작 전 카메라 앞에서 먼저 던질 말)</div>
+  <div class="hook-line">"K리그 최다 우승팀, 사실 전신 구단은 재정난으로 완전히 해체됐었습니다."</div>
+  <div class="hook-sub">→ 여기서 바로 점심으로 넘어가지 말고, "그 이야기를 오늘 순서대로 다 풀어보겠습니다" 한 마디를 붙인 뒤 STOP1으로 진입</div>
+</div>
+<div class="runtime-bar">
+  <span>⏱ 예상 총 러닝타임 8~10분</span>
+  <span>점심 2분(이동시간 별도) · 경기장 3분 · 경기 1분 · 저녁 2~3분</span>
+</div>
+
+<div class="course-intro">
+  <div class="course-intro-inner">
+    <div class="intro-message">"K리그 최다 우승, 그러나 완벽하지만은 않은 명문" — 밥 먹고, 걷고, 축구 보고, 술 한 잔</div>
+    <div class="intro-desc">
+      전북 현대 모터스는 K리그1 최다 우승(9회)에 빛나는 명문 구단이지만, 그 역사에는 재정난으로 해체된 전신 구단, 승점 삭감을 부른 심판매수 사건 같은 그늘도 함께 있습니다. 점심은 전주 최대 전통시장 남부시장에서 콩나물국밥·피순대로 시작해, 오후엔 "전주성"이라는 별칭을 이어받은 전주월드컵경기장과 2026년 갓 문을 연 클럽뮤지엄을 돌아보고, 저녁 경기 관람 후에는 경기장 바로 근처 반월동 골목에서 마무리합니다.<br><br>
+      ⚠️ 경기 시작 시각은 라운드마다 방송 편성에 따라 달라지므로, 이 코스의 시간 표기는 "몇 시"가 아니라 "몇 번째 순서"로 구성했습니다. 실제 진행 시에는 확정된 킥오프 시각 기준으로 앞뒤 일정을 역산해 배치하시면 됩니다.
+    </div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('sch')">📋 일정</button>
+  <button class="tab-btn" onclick="switchTab('db')">🗂 콘텐츠 DB</button>
+</div>
+
+<div id="panel-sch" class="tab-panel active">
+
+  <div class="notice-box">
+    <b>⚠️ 진행 전 확인사항</b><br>
+    · 경기 시작 시각은 K리그 공식 홈페이지(kleague.com)에서 라운드 발표 후 확정 — 사전 확정 금지<br>
+    · 전주월드컵경기장은 전주IC 바로 옆이지만 시내 중심가(한옥마을·남부시장)에서는 차로 20분, 버스로 40분 정도 걸림 — 점심과 경기장 사이 이동시간 반드시 감안<br>
+    · 남부시장 방문 시 청년몰(2층)은 평일 낮에 문을 닫은 점포가 있을 수 있음<br>
+    · <b>우천취소 플랜B</b>: 경기 취소 시 STOP1(점심)·STOP2(경기장 외관·클럽뮤지엄·초록이네)까지는 그대로 진행 가능 — STOP3·4는 다음 방문으로 넘기거나, 저녁 상권만 먼저 당겨서 촬영
+  </div>
+
+  <!-- STOP 1 -->
+  <div class="sch-block">
+    <div class="sch-time">STOP 1 · 점심</div>
+    <div class="sch-body">
+      <div class="sch-place">점심 — 전주 특산음식 옵션</div>
+      <div class="sch-lead">콩나물국�다 발상지 남부시장부터, 전주비빔밥까지</div>
+      <div class="lunch-options">
+        <div class="lunch-option">
+          <div class="lunch-name">🍚 콩나물국밥(토렴식) · 피순대 · 손수제비</div>
+          <div class="lunch-food">맛집거리: 남부시장(한옥마을 인근)</div>
+          <div class="lunch-desc">조선시대부터 이어온 "전주 사람들의 부엌". 콩나물국밥은 토렴식("전주남부시장식")이 원조로 꼽힘. 38년 전통 옛날피순대, 33년 전통 동래분식(손수제비) 등 노포 다수. 2층 청년몰은 젊은 상인들의 카페·소품점, 주말 야시장도 운영. ⚠️ 경기장에서 차로 약 20분 거리 — 이동시간 감안 필요.</div>
+        </div>
+        <div class="lunch-option">
+          <div class="lunch-name">🍚 전주비빔밥 · 콩나물국밥</div>
+          <div class="lunch-food">맛집거리: 한옥마을 인근</div>
+          <div class="lunch-desc">전동성당·경기전 등 전주 대표 관광지 인근. 삼백집(콩나물국밥), 성미당(전주비빔밥) 등이 자주 언급됨. 남부시장과 도보로 이어지는 동선이라 함께 묶기 좋음.</div>
+        </div>
+      </div>
+      <div class="lunch-note">💡 두 옵션 모두 전주 구도심에 있어 사실상 하나의 동선으로 묶입니다. 경기장까지의 이동시간을 고려해 늦어도 경기 2시간 전에는 출발하는 걸 권장합니다.</div>
+    </div>
+  </div>
+
+  <!-- STOP 2 -->
+  <div class="sch-block">
+    <div class="sch-time">STOP 2 · 오후</div>
+    <div class="sch-body">
+      <div class="sch-place">전주월드컵경기장 — 경기장의 매력 돌아보기</div>
+      <div class="sch-lead">합죽선 지붕의 "전주성", 2026년 문을 연 국내 최초 유료 클럽뮤지엄</div>
+      <div class="btn-row">
+        <button class="info-btn" onclick="toggleInfo(this)">📍 기본정보</button>
+        <button class="info-btn" onclick="toggleInfo(this)">💬 포인트</button>
+        <button class="info-btn" onclick="toggleInfo(this)">📜 이야기</button>
+        <button class="info-btn" onclick="toggleInfo(this)">🎬 촬영포인트</button>
+      </div>
+      <div class="info-body">
+        덕진구 반월동 소재, 애칭 "전주성". 수용인원은 자료마다 34,357명/36,781명/42,477명으로 다르게 나옵니다.<br><br>
+        <div style="background:#FFF6E5; border:1px solid var(--gold); border-radius:8px; padding:8px 10px; margin-bottom:10px;">⚠️ <b>확인 필요</b>: 나무위키 최신판 기준으로는 34,357석(국내 축구전용구장 중 5번째 규모)인데, 지금까지 파일에 써온 "42,477명, 4번째 규모"는 더 오래된 자료 기준으로 보입니다. 좌석이 실제로 줄어든 건지(좌석 교체 등으로), 집계 기준이 다른 것인지는 확인되지 않았습니다 — 정확한 현재 좌석수는 구단·시설공단 공식 자료로 별도 확인을 권장합니다.</div>
+      </div>
+      <div class="info-body">이 구장은 "국내 최초 유료 클럽뮤지엄"이라는 타이틀 자체가 강력한 소재입니다. 팬샵 확장 이전 스토리와 함께 "전북이 K리그에서 얼마나 진심인가"를 보여주는 구간으로 풀면 좋습니다.</div>
+      <div class="tip-box">💡 가이드 포인트: "전주성"이라는 별칭이 사실 옛 경기장(전주종합경기장)에서 물려받은 이름이라는 걸 짚어주면 좋습니다 — 경기장 자체가 세대교체를 거친 역사가 있다는 뜻입니다.</div>
+      <div class="info-body">
+        <b>둘러볼 수 있는 것들</b><br>
+        <span style="color:#0F3D22; font-weight:700;">[정사]</span> 클럽뮤지엄(2026.3.28 개관) — 국내 프로스포츠 구단 최초 유료 상설 클럽박물관, "팬 익스피리언스 센터" 내. 온라인 사전예약제로만 운영(현장 판매 없음)<br>
+        <span style="color:#0F3D22; font-weight:700;">[정사]</span> 팬샵 "초록이네" — 2025.10.17 과거 웨딩홀 자리로 확장 이전, 역사관과 연결된 구조<br>
+        <span style="color:#0F3D22; font-weight:700;">[정사]</span> 합죽선 형상 지붕, 솟대 상징 기둥, 가야금 12현 형상화 케이블 구조 관찰<br>
+        <span style="color:#0F3D22; font-weight:700;">[정사]</span> 관중이 하천 위 다리를 건너 입장하는 독특한 진입 동선<br>
+        <span style="color:#0F3D22; font-weight:700;">[정사]</span> 2017.5.20 FIFA U-20 월드컵 코리아 개막전(한국-기니)이 이곳에서 열렸고, 대회 기간 중 9경기를 배정받았습니다 — 이 대회 유치로 한국은 일본·멕시코에 이어 FIFA 4대 대회(컨페더레이션스컵·월드컵·U-17·U-20 월드컵)를 모두 개최한 나라가 됐습니다<br>
+        <span style="color:#0F3D22; font-weight:700;">[정사]</span> 2025년 중순 전북현대가 전주한옥마을에 "치유의 정원"을 조성해 시민들에게 환원하는 사업을 진행했습니다<br>
+        <span style="color:#0F3D22; font-weight:700;">[정사]</span> 2023~2026년 매 시즌 조명·좌석·LED를 순차 업그레이드 중(그라운드 광고보드까지 전면 교체) — 2013년에는 국내 최초로 3면 LED 광고보드를 도입한 이력도 있음<br>
+        <span style="color:#0F3D22; font-weight:700;">[정사]</span> 회색이던 경기장 통로를 팀컬러(녹색)로 도색, 잔디 관리용 대형 통풍기를 자체 개발해 사용하는 등 구단·시설공단이 시설 관리에 공들이는 것으로 알려져 있음<br>
+        <span style="color:#0F3D22; font-weight:700;">[정사]</span> 부속시설: 도민화합공원(전북 각 시군 상징 정원), 200m 인라인 스케이트장, 야외 농구장, 골프장, 풋살경기장, 사우나 — 인근에 육상경기장·야구장·체육관도 신축이 진행 중(전주종합경기장 재개발과 맞물린 전주 스포츠타운 조성 사업)<br><br>
+        <span style="color:#0F3D22; font-weight:700;">[정사]</span> 2002 한일월드컵 개최 목적으로 건설, 2002년부터 전북의 홈구장으로 사용됨. "전주성" 별칭은 전북이 이전에 쓰던 홈구장 전주종합경기장(1963년 개장, 한옥식 성문 형태 입구로 "전주성"이라 불림)의 별명을 그대로 이어받은 것 — 즉 이 구장 자체가 "이전"을 거친 결과물입니다. 전주종합경기장은 전북 버팔로(1994)와 전북 현대 다이노스·모터스(1995~2002, 2001~2002년은 두 경기장 공동 사용)의 홈구장이었다가, 2025.3.17 철거 시작해 5.24 철거 완료, 현재 "전주 시민의 숲 1963" 조성 사업(컨벤션센터·호텔·시립미술관 등)이 진행 중입니다.<br><br>
+        <span style="color:#4FA968; font-weight:700;">[야사썰]</span> 도심에서 멀리 떨어진 외곽 입지(전주IC 바로 옆) 때문에 시내에서의 접근성이 좋지 않다는 지적이 꾸준합니다 — 차로도 20분, 시내버스로는 40분 가까이 걸리는 것으로 알려져 있습니다. 전주시가 60만 인구 규모에 전북이 신흥 명문으로 떠올랐음에도 평균 관중이 1~2만 명대에 머무는 이유 중 하나로 이 접근성 문제가 꼽힙니다. 반대로 군산·익산·김제 등 인근 도시 팬들에게는 오히려 접근성이 좋다는 평도 있습니다. 다만 2020년대 들어 K리그 인기 상승과 함께 관중이 늘어 2025.5.31 현대가 더비에서는 전석 매진을 기록했습니다.<br><br>
+        <span style="color:#4FA968; font-weight:700;">[야사썰]</span> 2002월드컵 조 편성 직후 "한국이 16강에 오르면 전주에서 경기를 치른다"고 확신한 사람들이 16강 티켓 전쟁에 뛰어들었다는 이야기가 있으나, 실제로는 한국이 D조 1위로 진출해 대전월드컵경기장에서 16강전을 치렀습니다 — 예측이 빗나간 유명한 해프닝으로 회자됩니다.
+      </div>
+      <div class="info-body">합죽선 지붕이 잘 드러나는 외관 전경, 하천 다리를 건너 입장하는 관중 동선, 클럽뮤지엄·초록이네 내부가 좋은 소재입니다.</div>
+    </div>
+  </div>
+
+  <!-- STOP 3 -->
+  <div class="sch-block">
+    <div class="sch-time">STOP 3 · 경기 관람</div>
+    <div class="sch-body">
+      <div class="sch-place">킥오프 — 촬영 컷 위주로 짧게</div>
+      <div class="sch-lead">경기 내용은 매번 다르므로 고정 스크립트 없이 촬영 컷 리스트로만 운용</div>
+      <div class="btn-row">
+        <button class="info-btn" onclick="toggleInfo(this)">🎬 촬영 컷 리스트</button>
+        <button class="info-btn" onclick="toggleInfo(this)">💬 포인트</button>
+      </div>
+      <div class="info-body">
+        ⚠️ 이 구간은 상대팀·경기 내용에 따라 매번 달라져 고정 콘텐츠로 짤 수 없음 — 아래는 편집 시 최소한으로 확보할 촬영 컷 체크리스트(합쳐서 편집본 약 1분 내외 예상):<br><br>
+        ① 선수 입장 컷 (터널 통과, 라인업)<br>
+        ② 킥오프 순간 컷<br>
+        ③ 응원 전경 컷 (매드 그린 보이즈 골대 뒤 구역, 녹색 물결)<br>
+        ④ 경기 장면 몇 컷 (하이라이트성, 골 장면이 있으면 최우선)<br>
+        ⑤ 본인 리액션 컷 2~3개 (환호·아쉬움 등 감정 위주)<br>
+        ⑥ 종료 휘슬·결과 확정 순간 컷
+      </div>
+      <div class="info-body">전북은 K리그 최다 우승팀답게 홈에서 강한 편이라 골 장면 확보 확률이 상대적으로 높은 편입니다. 나머지는 현장에서 애드리브로 판단하면 됩니다.</div>
+    </div>
+  </div>
+
+  <!-- STOP 4 -->
+  <div class="sch-block">
+    <div class="sch-time">STOP 4 · 저녁</div>
+    <div class="sch-body">
+      <div class="sch-place">반월동 — 경기장 바로 근처 상권</div>
+      <div class="sch-lead">전주시 공식 웹진이 직접 소개한 "전주성 근처 맛집"</div>
+      <div class="btn-row">
+        <button class="info-btn" onclick="toggleInfo(this)">📍 기본정보</button>
+        <button class="info-btn" onclick="toggleInfo(this)">💬 포인트</button>
+        <button class="info-btn" onclick="toggleInfo(this)">📜 이야기</button>
+        <button class="info-btn" onclick="toggleInfo(this)">🎬 촬영포인트</button>
+      </div>
+      <div class="info-body">경기장과 같은 반월동 일대. 다이닝코드 기준 300곳 이상 집계. 전주시 시정 소식지 "전주다움"이 직접 "전주성 근처 맛집"이라는 특집을 낼 만큼 상권이 실재함 — 청담옥(쌈야채정식), 반월전집(전·막걸리), 강촌다슬기(다슬기탕), 키친바이차녀(파스타) 등 다양.</div>
+      <div class="info-body">경기 전 든든한 한 끼(청담옥류)와 경기 후 술 한잔(반월전집류)을 구분해서 짚어주면 좋습니다 — 실제로 전주다움 특집도 "경기 전/후" 구조로 소개했습니다.</div>
+      <div class="tip-box">💡 가이드 포인트: 반월동은 아파트촌 사이 골목에 숨어있는 가게가 많아 "찾아가는 재미"가 있는 동네입니다. 이 점을 살려 "골목 탐험" 느낌으로 촬영하면 좋습니다.</div>
+      <div class="info-body"><span style="color:#0F3D22; font-weight:700;">[정사]</span> 반월동은 전주월드컵경기장이 들어선 반월동 아파트촌 일대로, 다이닝코드 집계상 322곳 이상의 식당이 있습니다. 전주시 공식 웹진 "전주다움"이 이 지역 맛집을 별도 특집으로 다룬 바 있습니다.</div>
+      <div class="info-body">아파트촌 사이 골목길, 오래된 간판의 반월전집 외관, 다슬기탕 클로즈업이 좋은 소재입니다.</div>
+    </div>
+  </div>
+
+  <table class="cost-table">
+    <tr><th>항목</th><th>예상 비용(1인)</th></tr>
+    <tr><td>점심 (남부시장 콩나물국밥·피순대)</td><td>8,000~15,000원</td></tr>
+    <tr><td>경기 입장권</td><td>좌석 등급별 상이 — kleague 티켓 확인</td></tr>
+    <tr><td>클럽뮤지엄 입장(선택)</td><td>유료 — 정확한 요금 확인 필요</td></tr>
+    <tr><td>저녁 (반월동 인근)</td><td>15,000~25,000원</td></tr>
+  </table>
+
+  <div class="cta-box">
+    <b>🎬 클로징 멘트 (촬영 마무리, 매 영상 반복 사용)</b><br>
+    "오늘은 녹색전사, 전북 현대 모터스였습니다. 다음 고처사 직관여행은 어디로 갈지, 아래 댓글로 미리 신청받겠습니다 — 구독하고 기다려주세요."<br><br>
+    <b>다음 편 예고 한 줄</b>: "다음은 산속에서 도심으로 내려온 구단, 대구FC입니다." (실제로는 완성된 다음 순번 구단명으로 교체)
+  </div>
+
+</div>
+
+<div id="panel-db" class="tab-panel">
+
+  <h2 class="section-h">🗂 구단사 — 버팔로에서 모터스까지</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>전북 버팔로의 침몰과 재탄생 — 4단 시각 정리</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>1993.1.16 전라스포츠클럽이 "완산 푸마"로 창단을 시도했으나 재정 문제로 선수 등록에 실패, 이후 "제우 엑스터"를 거쳐 1994.2.16 "전북 버팔로"로 K리그 1994시즌에 참가했습니다. 만성적 자금 부족으로 훈련장·숙소도 마련하지 못했고, 담당 기자들이 출장비를 모아 선수단 식사비를 마련한 일화까지 있습니다. 결국 시즌 후 재정 문제로 공식 해체됐습니다.</p></div>
+      <div class="src-row"><span class="src-tag fact">정사</span><p>1994.12 (주)현양과 현대자동차의 지원으로 독립법인체 "전북 다이노스"가 창단됐고, 1997년 "전북 현대 다이노스", 2000년 "전북 현대 모터스"로 개명해 현재에 이릅니다. 한국프로축구연맹은 공식적으로 전북 버팔로와 별개 구단으로 규정해 역사와 기록을 승계하지 않으며, 구단 공식 연혁도 다이노스 창단부터 시작합니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>다만 창단 초기 주축 선수 중 전북 버팔로 출신이 많았고 지역 연고가 일치한다는 점에서 "실질적 계승팀"으로 봐도 좋다는 시각이 나무위키 등에 있습니다. 현대차와 정몽준 당시 대한축구협회 회장이 위기에 빠진 전북을 건져낸 것이라는 해석도 존재합니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>안양·서울의 "연고이전 vs 복귀" 논쟁과는 성격이 다릅니다 — 이쪽은 "신규창단이지만 정서적으로는 계승"이라는, 전북 자체 내에서 완결되는 이야기입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>K리그 최다 우승 명문으로</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>K리그1 최다 우승(2009·2011·2014·2015·2017·2018·2019·2020·2024 등 9회 이상), FA컵 4회(2000·2003·2005·2020), AFC 챔피언스리그 2회 우승(2006·2016, ACL 우승 자격으로 FIFA 클럽월드컵 참가), 2017~2020 리그 4연패라는 K리그 최다 연속우승 기록도 보유합니다.</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 마스코트·상징</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority bg">⚪ 배경지식</span>엠블럼·애칭</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>엠블럼 디자인은 충남 부여군 규암면 외리 유적에서 출토된 백제 시대 기와 "봉황문전"을 참고했습니다. 2006년 영문 표기를 Chonbuk에서 Jeonbuk으로 변경했습니다. 애칭은 "녹색전사".</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority bg">⚪ 배경지식</span>마스코트 "나이티"·"써치"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2021시즌 새롭게 발표된 마스코트로, 이전 마스코트를 교체하며 팬들과 더 친근하게 교감할 수 있도록 어린이 친화적인 디자인으로 만들어졌습니다. 엠블럼이 상징하는 동물은 여전히 봉황입니다.</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 응원문화</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority bg">⚪ 배경지식</span>서포터즈 "매드 그린 보이즈"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>공식 서포터즈는 "매드 그린 보이즈(MGB)"입니다. 온라인 팬 커뮤니티로 "에버그린"이 있습니다.</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 라이벌리</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>전남 드래곤즈 — "호남 더비"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>1994년 같은 해 창단된 호남 지역 라이벌. 창단 첫 공식경기가 광양에서 열린 양 구단 맞대결이었고, 김도훈을 앞세운 전북이 승리했습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>2002년 광양 경기에서 전남 신병호의 핸드볼 골이 인정돼 전남이 승리했는데, 그해 전주 경기에서 양팀 서포터가 충돌하는 사건이 있었습니다. 이후 신병호는 은퇴할 때까지 전주에서 "손병호"라는 야유를 들었다고 전해집니다. 2003시즌 전 전남이 영입 예정이던 브라질 공격수 마그노가 "이런 시골에서는 못 산다"며 계약을 파기하고 전북에 입단한 일화도 있습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>다만 현재는 전력 차가 커지며 라이벌 구도로서의 주목도는 예전만 못하다는 평가입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>울산 HD FC — "현대가 더비"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2016년 이전까지는 두 구단 모두 옛 현대그룹에 뿌리를 뒀지만 울산이 압도적 우세였던 탓에 주목도가 낮았습니다. 2019년 이후 양 팀이 우승 경쟁을 벌이며 라이벌 의식이 급격히 고조됐고, 2021년 ACL 8강전이 전주에서 열려 두 팀이 격돌한 이력도 있습니다. 2025.5.31 현대가 더비에서 전주월드컵경기장 전석 매진을 기록했습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>수원 삼성 블루윙즈 — "공성전"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>전북의 전통적 최대 라이벌. 창단 초창기에는 수원이 워낙 강해 라이벌이라 부를 수준이 아니었으나, 최강희 감독 체제 이후 전북이 압도적 우세로 돌아섰습니다. 통산 전적에서 수원을 처음 앞선 것은 2020.8.15 K리그 16라운드 승리부터였습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>최강희 감독이 수원 코치 출신이고 수원 감독이었던 차범근 감독과 좋지 않은 감정이 있었다는 이야기, 2006년 이후 전북에 수원 출신 선수가 많아지며 얽힌 사연들이 라이벌 구도를 짙게 만들었다고 전해집니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority bg">⚪ 배경지식</span>FC서울 — "전설매치"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>양 구단 모두 K리그 명문급으로 꼽히며 성사되는 매치업에 붙는 이름입니다. ⚠️ 구체적 형성 배경은 이번 검색으로 확정하지 못했습니다.</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 레전드·인물</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>최강희 감독과 "닥공"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>최강희 감독은 2005년 부임해 그해 FA컵, 2006년 AFC 챔피언스리그를 잇달아 우승하며 "역전의 명수"라는 별명을 얻었습니다. 2011년 미디어데이에서 "올해는 닥치고 공격, '닥공'을 하겠다"고 선언한 이후 이 표현이 전북의 대명사가 됐고, 2009~2020년 재임 기간(중도 대표팀 감독 겸직 포함) 동안 전북을 K리그 최다 우승 구단으로 이끌었습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>이동국 — 전북에서 완성한 커리어</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>이동국은 2009년 전북에 입단해 에닝요·루이스와 함께 그해 K리그 첫 우승을 이끌었고, 2019년 은퇴 시즌까지 주장을 맡았습니다. 은퇴 시즌 포항 원정에서 전북 소속 통산 100호 골을 기록했는데, 이는 K리그 역사상 한 팀에서 100골을 넘긴 4번째 사례(데얀 122골·서울, 김현석 110골·울산, 윤상철 101골·안양LG에 이은 기록)였습니다. 2020.11.1 은퇴식에서 등번호 20번이 영구결번으로 지정됐습니다 — 전북에서는 12번(팬을 상징)에 이은 두 번째, 선수 개인으로는 창단 최초의 영구결번입니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>K리그 통산 228골(역대 1위)을 기록했는데, 이 중 전북에서 164골, 포항에서 47골, 상무에서 15골, 성남에서 2골을 넣었습니다 — "228골 전부 전북에서"로 오해하기 쉬우나 실제로는 여러 팀에 걸친 통산 기록입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>최철순 — "최투지", 단일클럽 최초 500경기</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2006년 전북 입단(상주 상무 군 복무 기간 제외 원클럽맨), 2025.2.20 AFC 챔피언스리그TWO 포트FC전에서 대한민국 프로축구 사상 최초로 단일클럽 500경기 출장(K리그 404경기·ACL 70경기·코리아컵 23경기·클럽월드컵 3경기)을 달성했습니다. 전북의 K리그 우승 전 회(9회)와 AFC 챔피언스리그 우승 2회 현장을 모두 함께했습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>그라운드에서의 투지 넘치는 플레이와 헌신적인 모습에서 "최투지"로 불립니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>최진철 — "전북의 방패"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>1996~2007년 소속(등번호 4번), 전북 소속 K리그 312경기 28골 11도움을 기록했습니다. FA컵 우승 3회(2000·2003·2005), 슈퍼컵 우승 1회(2004), AFC 챔피언스리그 우승(2006)에 기여했고 그해 대회 MVP를 수상했습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>12년간 전북 수비진을 지킨 데서 "전북의 방패"로 불립니다. 은퇴 후 강원FC 코치, U-17 대표팀 감독, 포항 스틸러스 감독 등을 지냈고, 2002 한일월드컵 4강 신화의 주역 수비수이기도 합니다.</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 이슈·해프닝</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>2016년 심판매수 사건 — 승점 삭감 속 우승</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2013년 경기에서 유리한 판정을 받기 위해 구단 스카우트가 심판에게 금품을 제공한 사실이 2016년 밝혀져, 승점 9점 삭감과 벌금 1억 원 징계를 받았습니다. 그럼에도 전북은 그 시즌 리그 우승을 차지해, K리그 역사상 최초로 "승점 삭감 징계를 받고도 우승한 사례"로 기록됐습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>이 사건은 명문 구단의 그늘을 보여주는 대표적 사례로 자주 언급되며, 여행 콘텐츠에서 다룰 때는 자랑스러운 우승사와 함께 균형 있게 짚어주는 것이 정직한 접근입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>전주종합경기장 매각 논란</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>옛 홈구장이었던 전주종합경기장(전주성) 부지를 롯데쇼핑에 넘기는 협약을 두고 "금싸라기 땅을 평당 490만 원에 팔아넘겼다"는 비판, 시의회 동의 없이는 해지 불가능한 불리한 계약 조건 등 지역 정치적 논란이 있었던 사업이기도 합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority bg">⚪ 배경지식</span>2000년 동전 투척 사건</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>2000년 부산 아이콘스전에서 MGB가 심판 판정에 불만을 품고 그라운드에 동전을 투척한 사건으로 구단이 제재를 받은 이력이 있습니다. 팬 문화에 열정과 논란이 공존한다는 걸 보여주는 사례로, 여행 콘텐츠에서는 굳이 부각하지 않는 게 좋습니다.</p></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(id){
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+  document.getElementById('panel-'+id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  var tabsEl = document.querySelector('.tabs');
+  window.scrollTo({top: tabsEl.offsetTop, behavior:'smooth'});
+}
+function toggleInfo(btn){
+  var btnRow = btn.parentElement;
+  var buttons = Array.prototype.slice.call(btnRow.querySelectorAll('.info-btn'));
+  var idx = buttons.indexOf(btn);
+  var schBody = btnRow.parentElement;
+  var bodies = schBody.querySelectorAll('.info-body');
+  var target = bodies[idx];
+  var wasOpen = target.classList.contains('open');
+  buttons.forEach(function(b){b.classList.remove('open');});
+  bodies.forEach(function(b){b.classList.remove('open');});
+  if(!wasOpen){
+    btn.classList.add('open');
+    target.classList.add('open');
+  }
+}
+function toggleDB(header){
+  var body = header.nextElementSibling;
+  header.classList.toggle('open');
+  body.classList.toggle('open');
+}
+</script>
+
+</body>
+</html>

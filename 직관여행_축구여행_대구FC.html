@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>고처사 직관여행 — 축구 · 대구FC 편</title>
+<style>
+  :root{
+    --sky-deep:#0E3B5C;
+    --sky:#1C7DBF;
+    --sky-light:#5FB4E8;
+    --gold:#F0B429;
+    --ink:#151A1E;
+    --paper:#F5F9FB;
+    --card:#FFFFFF;
+    --line:#DAE6EE;
+    --muted:#6B7E8A;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Pretendard','Noto Sans KR',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.7;
+  }
+  .cover{
+    background:linear-gradient(160deg, var(--sky-deep), var(--sky) 60%, var(--sky-light));
+    color:#fff;
+    padding:64px 24px 48px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .cover::after{
+    content:"";
+    position:absolute; inset:0;
+    background:repeating-linear-gradient(115deg, rgba(240,180,41,0.06) 0 2px, transparent 2px 40px);
+    pointer-events:none;
+  }
+  .cover-eyebrow{
+    font-size:13px; letter-spacing:4px; color:var(--gold); font-weight:700;
+    margin-bottom:14px; position:relative;
+  }
+  .cover h1{
+    font-size:34px; font-weight:800; margin-bottom:10px; position:relative;
+  }
+  .cover-sub{
+    font-size:15px; color:#DCEEF7; margin-bottom:28px; position:relative;
+  }
+  .cover-meta{
+    display:flex; justify-content:center; gap:10px; flex-wrap:wrap; position:relative;
+  }
+  .cover-meta-item{
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(240,180,41,0.4);
+    border-radius:20px;
+    padding:7px 16px;
+    font-size:13px;
+  }
+  .legend{
+    background:var(--card);
+    padding:16px 20px;
+    display:flex; gap:10px; flex-wrap:wrap; justify-content:center;
+    border-bottom:1px solid var(--line);
+    font-size:12px;
+  }
+  .legend-item{display:flex; align-items:center; gap:6px; color:var(--muted);}
+  .legend-dot{width:10px; height:10px; border-radius:3px; display:inline-block;}
+  .dot-fact{background:#0E3B5C;}
+  .dot-lore{background:#5FB4E8;}
+
+  .course-intro{padding:28px 20px; background:var(--card); border-bottom:8px solid var(--paper);}
+  .course-intro-inner{max-width:720px; margin:0 auto;}
+  .intro-message{
+    font-size:17px; font-weight:700; color:var(--sky-deep);
+    padding-left:14px; border-left:4px solid var(--gold);
+    margin-bottom:16px;
+  }
+  .intro-desc{font-size:14px; color:var(--ink); opacity:0.85;}
+
+  .tabs{
+    display:flex; position:sticky; top:0; z-index:50;
+    background:var(--card); border-bottom:2px solid var(--line);
+  }
+  .tab-btn{
+    flex:1; padding:14px; text-align:center; font-size:15px; font-weight:700;
+    color:var(--muted); background:none; border:none; cursor:pointer;
+    border-bottom:3px solid transparent;
+  }
+  .tab-btn.active{color:var(--sky-deep); border-bottom:3px solid var(--gold);}
+
+  .tab-panel{display:none; padding:20px; max-width:720px; margin:0 auto;}
+  .tab-panel.active{display:block;}
+
+  .notice-box{
+    background:#FFF6DC; border:1px solid var(--gold); border-radius:10px;
+    padding:14px 16px; font-size:13px; margin-bottom:20px; color:#6B5A0E;
+  }
+  .notice-box b{color:#8A6100;}
+
+  .sch-block{margin-bottom:6px;}
+  .sch-time{
+    font-size:13px; font-weight:800; color:var(--gold);
+    background:var(--sky-deep); display:inline-block;
+    padding:4px 12px; border-radius:14px; margin-bottom:8px;
+  }
+  .sch-body{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:18px; margin-bottom:22px; position:relative;
+  }
+  .sch-body::before{
+    content:""; position:absolute; left:-1px; top:0; bottom:0; width:4px;
+    background:var(--sky-light); border-radius:4px 0 0 4px;
+  }
+  .sch-place{font-size:18px; font-weight:800; color:var(--sky-deep); margin-bottom:6px;}
+  .sch-lead{font-size:13.5px; color:var(--muted); margin-bottom:14px;}
+
+  .btn-row{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:4px;}
+  .info-btn{
+    font-size:12.5px; font-weight:600; padding:7px 12px;
+    border-radius:8px; border:1px solid var(--line); background:var(--paper);
+    color:var(--sky-deep); cursor:pointer;
+  }
+  .info-btn.open{background:var(--sky-deep); color:#fff; border-color:var(--sky-deep);}
+  .info-body{
+    display:none; font-size:13.5px; padding:12px 4px 4px; color:var(--ink);
+  }
+  .info-body.open{display:block;}
+  .tip-box{
+    background:#E7F2FA; border-left:3px solid var(--sky-light);
+    padding:10px 12px; font-size:12.5px; border-radius:6px; margin-bottom:10px; color:var(--sky-deep);
+  }
+
+  .cost-table{
+    width:100%; border-collapse:collapse; margin:20px 0; font-size:13px;
+    background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden;
+  }
+  .cost-table th{background:var(--sky-deep); color:#fff; padding:10px; text-align:left;}
+  .cost-table td{padding:10px; border-top:1px solid var(--line);}
+
+  .db-item{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    margin-bottom:12px; overflow:hidden;
+  }
+  .db-item-header{
+    padding:14px 16px; font-size:14.5px; font-weight:700; color:var(--sky-deep);
+    cursor:pointer; display:flex; justify-content:space-between; align-items:center;
+  }
+  .db-item-header:after{content:"+"; color:var(--gold); font-size:18px;}
+  .db-item-header.open:after{content:"−";}
+  .db-item-body{display:none; padding:0 16px 16px;}
+  .db-item-body.open{display:block;}
+  .src-row{display:flex; gap:10px; margin-bottom:10px; align-items:flex-start;}
+  .src-tag{
+    flex-shrink:0; font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px;
+    color:#fff; white-space:nowrap; margin-top:2px;
+  }
+  .src-tag.fact{background:#0E3B5C;}
+  .src-tag.lore{background:#5FB4E8;}
+  .src-row p{font-size:13px; color:var(--ink);}
+
+  h2.section-h{font-size:16px; color:var(--sky-deep); margin:22px 0 12px; font-weight:800;}
+
+  .lunch-options{display:flex; flex-direction:column; gap:14px;}
+  .lunch-option{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:14px 16px;}
+  .lunch-name{font-size:15px; font-weight:800; color:var(--sky-deep); margin-bottom:4px;}
+  .lunch-food{font-size:12.5px; font-weight:700; color:var(--gold); background:rgba(95,180,232,0.1); display:inline-block; padding:3px 10px; border-radius:12px; margin-bottom:8px;}
+  .lunch-desc{font-size:13px; color:var(--ink); opacity:0.9;}
+  .lunch-note{font-size:12.5px; color:var(--muted); margin-top:10px; padding-top:10px; border-top:1px dashed var(--line);}
+
+  .hook-box{background:var(--ink); color:#fff; padding:22px 20px; text-align:center;}
+  .hook-eyebrow{font-size:12px; color:var(--gold); font-weight:700; letter-spacing:2px; margin-bottom:8px;}
+  .hook-line{font-size:16px; font-weight:700; line-height:1.6;}
+  .hook-sub{font-size:12.5px; color:#D0E8F5; margin-top:8px;}
+  .runtime-bar{display:flex; justify-content:center; gap:16px; background:var(--paper); padding:10px; font-size:12px; color:var(--muted); border-bottom:1px solid var(--line);}
+  .cta-box{background:var(--card); border:2px dashed var(--sky-light); border-radius:12px; padding:18px; margin-top:24px; font-size:13.5px; color:var(--ink);}
+  .cta-box b{color:var(--sky-deep);}
+  .priority{display:inline-block; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:5px; margin-right:6px; vertical-align:middle;}
+  .priority.must{background:#C0392B; color:#fff;}
+  .priority.nice{background:#F0B429; color:#4A3300;}
+  .priority.bg{background:#DAE6EE; color:#0E3B5C;}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-eyebrow">고처사 직관여행 시리즈 · 축구 편</div>
+  <h1>대구FC — 산에서 도심으로, 그라지예의 함성</h1>
+  <div class="cover-sub">곱창 한 접시 → 그라운드와 7m, 국내 최고 밀착 구장 → 하늘색 함성 → 원도심 저녁 골목</div>
+  <div class="cover-meta">
+    <div class="cover-meta-item">📍 대구iM뱅크파크(구 DGB대구은행파크)</div>
+    <div class="cover-meta-item">⚽ 대구FC 홈경기</div>
+    <div class="cover-meta-item">🕐 경기시작 시각은 라운드별 확인 필요</div>
+    <div class="cover-meta-item">🍶 점심~저녁 코스</div>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><span class="legend-dot dot-fact"></span>정사</div>
+  <div class="legend-item"><span class="legend-dot dot-lore"></span>야사썰</div>
+</div>
+
+<div class="hook-box">
+  <div class="hook-eyebrow">🎬 콜드오픈 (촬영 시작 전 카메라 앞에서 먼저 던질 말)</div>
+  <div class="hook-line">"이 팀은 산속에 있다가, 도심으로 이사 온 뒤 관중이 3배 늘었습니다."</div>
+  <div class="hook-sub">→ 여기서 바로 점심으로 넘어가지 말고, "그 이전의 비밀을 오늘 순서대로 다 풀어보겠습니다" 한 마디를 붙인 뒤 STOP1으로 진입</div>
+</div>
+<div class="runtime-bar">
+  <span>⏱ 예상 총 러닝타임 8~10분</span>
+  <span>점심 2분 · 경기장 3분 · 경기 1분 · 저녁 2~3분</span>
+</div>
+
+<div class="course-intro">
+  <div class="course-intro-inner">
+    <div class="intro-message">"국내 최초 시민구단이 산속에서 도심으로 내려오기까지" — 밥 먹고, 걷고, 축구 보고, 술 한 잔</div>
+    <div class="intro-desc">
+      대구FC는 2002년 한일월드컵의 축구 붐을 타고 탄생한 국내 최초의 시민구단입니다. 2019년 수성구 산골짜기의 대구스타디움을 떠나 도심 한복판 DGB대구은행파크(현 대구iM뱅크파크)로 옮기며 흥행이 폭발적으로 늘어난, K리그에서 손꼽히는 "홈구장 이전 성공 사례"이기도 합니다. 점심은 안지랑곱창골목이나 서문시장에서 대구 특산음식으로 시작해, 오후엔 그라운드와 불과 7m 거리인 이 밀착형 구장의 매력을 돌아보고, 저녁 경기 관람 후에는 경기장이 자리한 원도심 골목에서 마무리합니다.<br><br>
+      ⚠️ 경기 시작 시각은 라운드마다 방송 편성에 따라 달라지므로, 이 코스의 시간 표기는 "몇 시"가 아니라 "몇 번째 순서"로 구성했습니다. 실제 진행 시에는 확정된 킥오프 시각 기준으로 앞뒤 일정을 역산해 배치하시면 됩니다.
+    </div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('sch')">📋 일정</button>
+  <button class="tab-btn" onclick="switchTab('db')">🗂 콘텐츠 DB</button>
+</div>
+
+<div id="panel-sch" class="tab-panel active">
+
+  <div class="notice-box">
+    <b>⚠️ 진행 전 확인사항</b><br>
+    · 경기 시작 시각은 K리그 공식 홈페이지(kleague.com)에서 라운드 발표 후 확정 — 사전 확정 금지<br>
+    · 경기장 명칭이 2025.1.15 "DGB대구은행파크"→"대구iM뱅크파크"로 변경됨(스폰서 사명 변경) — 두 이름 혼용될 수 있음<br>
+    · 대구FC는 2026시즌 현재 K리그2 소속 — 안양·서울·울산·인천·전북과 달리 K리그1이 아님을 감안<br>
+    · <b>우천취소 플랜B</b>: 경기 취소 시 STOP1(점심)·STOP2(경기장 외관·팬스토어)까지는 그대로 진행 가능 — STOP3·4는 다음 방문으로 넘기거나, 저녁 상권만 먼저 당겨서 촬영
+  </div>
+
+  <!-- STOP 1 -->
+  <div class="sch-block">
+    <div class="sch-time">STOP 1 · 점심</div>
+    <div class="sch-body">
+      <div class="sch-place">점심 — 대구 특산음식 옵션</div>
+      <div class="sch-lead">40년 넘은 곱창골목부터, 조선 3대 장터 서문시장까지</div>
+      <div class="lunch-options">
+        <div class="lunch-option">
+          <div class="lunch-name">🔥 양념곱창 · 막창 · 대창</div>
+          <div class="lunch-food">맛집거리: 안지랑곱창골목</div>
+          <div class="lunch-desc">남구 대명동, 안지랑역(1호선) 3번 출구 도보 2분. 안지랑시장에서 룸비니유치원까지 약 500m 구간에 60여 개 곱창·막창집이 밀집. 1979년 "충북식당"에서 값싸고 배부른 곱창을 팔던 데서 시작, 1998년 IMF 이후 생계형 업소가 늘며 골목 규모가 커짐. 2012·2018년 전국 5대 음식테마거리 선정, 2015년 한국관광 100선. ⚠️ 경기장(대구iM뱅크파크)과는 다소 거리가 있어 정확한 이동시간 확인 필요.</div>
+        </div>
+        <div class="lunch-option">
+          <div class="lunch-name">🥟 납작만두 · 칼제비 · 씨앗호떡</div>
+          <div class="lunch-food">맛집거리: 서문시장</div>
+          <div class="lunch-desc">조선 후기 평양장·강경장과 함께 전국 3대 장터로 꼽히던 곳, 점포수 4,000개 규모. 국수골목의 칼제비가 명물. 매주 금·토·일 야시장 운영(차량 통제, 다양한 퓨전 먹거리). 원도심(중구) 소재라 안지랑곱창골목보다 경기장에 상대적으로 가까울 가능성 있으나 ⚠️ 정확한 거리는 확인 안 됨.</div>
+        </div>
+      </div>
+      <div class="lunch-note">💡 두 곳 모두 대구를 대표하는 먹거리 명소입니다. 시간 여유에 따라 하나만 선택하거나, 곱창(안지랑)+간식(서문시장 씨앗호떡)으로 나눠 즐기는 것도 방법입니다.</div>
+    </div>
+  </div>
+
+  <!-- STOP 2 -->
+  <div class="sch-block">
+    <div class="sch-time">STOP 2 · 오후</div>
+    <div class="sch-body">
+      <div class="sch-place">대구iM뱅크파크 — 경기장의 매력 돌아보기</div>
+      <div class="sch-lead">그라운드와 7m, K리그가 인정한 "한국형 스타디움"의 정답</div>
+      <div class="btn-row">
+        <button class="info-btn" onclick="toggleInfo(this)">📍 기본정보</button>
+        <button class="info-btn" onclick="toggleInfo(this)">💬 포인트</button>
+        <button class="info-btn" onclick="toggleInfo(this)">📜 이야기</button>
+        <button class="info-btn" onclick="toggleInfo(this)">🎬 촬영포인트</button>
+      </div>
+      <div class="info-body">
+        북구 고성동 소재. 좌석 약 12,000~12,419석, 그라운드와 관중석 거리 단 7m.
+      </div>
+      <div class="info-body">이 구장은 "이전 자체가 흥행 전략이 된 사례"로 풀면 좋습니다 — 경기장 이전을 기점으로 입장권 판매 305%, 기념품 수입 6배, 시즌권 판매 7배 증가라는 구체적 수치가 있어 설득력이 큽니다.</div>
+      <div class="tip-box">💡 가이드 포인트: 옛 대구스타디움(수성구 산골짜기)과 지금 구장(도심 한복판)을 대비시키면 "왜 이전이 성공적이었는가"가 자연스럽게 설명됩니다.</div>
+      <div class="info-body">
+        <b>둘러볼 수 있는 것들</b><br>
+        <span style="color:#0E3B5C; font-weight:700;">[정사]</span> 확장된 팬스토어 — 팬 요청으로 규모 확대, 경기 없는 평일에도 상시 오픈<br>
+        <span style="color:#0E3B5C; font-weight:700;">[정사]</span> 매년 여름 "대구 떡볶이 페스티벌" — 유명 떡볶이 가게들이 모이는 지역 축제로 경기장 내에서 개최<br>
+        <span style="color:#0E3B5C; font-weight:700;">[정사]</span> 1층 좌석(하늘색, 대구FC 상징색)·2층 좌석(남색, 원정 유니폼 색) 배색 구조 관찰<br>
+        <span style="color:#0E3B5C; font-weight:700;">[정사]</span> "대팍"이라는 줄임말로 널리 불림 — 언론 기사에서도 정식 표현처럼 쓰일 만큼 정착된 애칭<br>
+        <span style="color:#0E3B5C; font-weight:700;">[정사]</span> 좌석 전체가 알루미늄 재질이라 관중이 발을 구르면 그 소리가 경기장 전체에 크게 울려 퍼지는 구조. 초기 설계 당시 2만 명 이상 규모로 짓자는 여론도 있었으나, 대구시·구단이 해외 사례(1만 명 규모 구장도 흔함)와 지역 팬덤 규모를 고려해 지금의 12,000여 석으로 결정 — 국내 축구전용구장 중 가장 작은 규모(광양축구전용구장 13,000여 석보다도 작음)<br>
+        <span style="color:#0E3B5C; font-weight:700;">[정사]</span> 2020년 보조 전광판 추가 설치(가로 14m·세로 7m, W석-N석 사이) — 개장 첫 시즌엔 메인 전광판 하나뿐이라 S석·E석 일부에서 시야 확보가 어려웠던 문제 개선<br>
+        <span style="color:#0E3B5C; font-weight:700;">[정사]</span> "숲의 도시 대구" 컨셉 — 비슬산·팔공산·앞산으로 둘러싸인 분지 지형을 외벽·지붕에 반영. AFC 주관 국제대회에서는 스폰서명을 쓸 수 없어 "포레스트 아레나(Forest Arena)"라는 별도 명칭을 사용<br>
+        <span style="color:#0E3B5C; font-weight:700;">[정사]</span> 대구역과 약 1km, 도보로도 이동 가능한 접근성(옛 대구스타디움과 정반대) — 인근 북구청역(3호선)에서 도보 5분, 대구역(1호선·대경선)에서 도보 10분<br>
+        <span style="color:#0E3B5C; font-weight:700;">[정사]</span> 개장 첫 시즌(2019) 평균 관중이 10,734명으로 전년(2018년 옛 대구스타디움 시절 약 3,500명) 대비 3배 이상 뛰었고, 개막전과 이어진 AFC 챔피언스리그 광저우전까지 연속 매진을 기록<br>
+        <span style="color:#5FB4E8; font-weight:700;">[야사썰]</span> 명명권 스폰서인 대구은행이 2024년 iM뱅크로 사명을 바꾸면서 경기장 이름도 "DGB대구은행파크"에서 2025.1.15 "대구iM뱅크파크"로 바뀌었습니다 — 팀 자체와는 무관한, 스폰서 사명 변경에 따른 개명입니다.<br><br>
+        <span style="color:#0E3B5C; font-weight:700;">[정사]</span> 1948년 대구운동장으로 건립, 1960년 종합운동장으로 확장된 대구시민운동장 주경기장을 2017년 여름 착공해 리모델링(사실상 신축 수준)했고, 2019.1.18~19 완공, 3.9 K리그1 제주전으로 개장했습니다(에드가 선취골로 2-0 승). 삼성 라이온즈(야구단)가 2015년 말 대구시민운동장 인근을 떠나며 침체된 고성동 상권을 살리고 접근성 나쁜 옛 홈구장 문제를 해소하자는 조광래 당시 대구FC 단장 겸 대표이사의 제안을, 권영진 당시 대구시장이 받아들이며 추진됐습니다. 법적으로는 "리모델링(구조변경)"이지만 조명탑·본부석 등 기존 시설 대부분을 철거해야 해 사실상 신축에 가깝다는 평가가 있습니다(광주-기아 챔피언스필드, 창원 NC파크 같은 야구장 선례와 유사한 방식). 종합운동장(다목적) 기능은 대구스타디움으로 이관됐습니다. 2019년 이전까지는 2002월드컵을 위해 지어진 대구스타디움(수성구, 산골짜기 입지, 원래 대구월드컵경기장이었다가 2009년 개칭)을 사용했는데, 접근성이 나빠 경산 주민들이 자전거로 원정 오는 경우까지 있었다고 전해집니다. 리모델링 사업비는 당초 350억 원에서 최종 515억 원으로 늘었습니다(조명탑 등 기존 시설 철거가 불가피해지며 증액). 명명권 계약으로 대구은행이 10년간 대구시에 사용료를 내는 방식이라, 자본이 열악한 시민구단에 안정적 수익원이 됐다는 평가를 받습니다.<br><br>
+        <span style="color:#5FB4E8; font-weight:700;">[야사썰]</span> 경기장이 위치한 고성동은 원래 낡은 철공소와 저층 주거지, 치안이 좋지 않던 원도심 지역으로 인식이 나빴다고 전해집니다. 그러나 구장 개장 이후 2019년부터 주변에 45층 이상 주상복합이 잇따라 들어서며 "상전벽해"로 불릴 만큼 동네가 변모했다는 이야기가 있습니다.<br><br>
+        <span style="color:#5FB4E8; font-weight:700;">[야사썰]</span> 2022년 신축 과정에서 공사업자로부터 금품을 받은 대구시청 공무원이 집행유예를 선고받은 사건이 있었습니다. 원정석 규모가 규정(전체 좌석의 약 5%)에 못 미친다는 논란도 2022년부터 불거져, 이후 좌석을 추가해 규정을 맞췄습니다.
+      </div>
+      <div class="info-body">1층 하늘색·2층 남색 좌석 대비가 잘 드러나는 전경, 그라운드에 바짝 붙은 관중석 로우앵글, 팬스토어 내부가 좋은 소재입니다.</div>
+    </div>
+  </div>
+
+  <!-- STOP 3 -->
+  <div class="sch-block">
+    <div class="sch-time">STOP 3 · 경기 관람</div>
+    <div class="sch-body">
+      <div class="sch-place">킥오프 — 촬영 컷 위주로 짧게</div>
+      <div class="sch-lead">경기 내용은 매번 다르므로 고정 스크립트 없이 촬영 컷 리스트로만 운용</div>
+      <div class="btn-row">
+        <button class="info-btn" onclick="toggleInfo(this)">🎬 촬영 컷 리스트</button>
+        <button class="info-btn" onclick="toggleInfo(this)">💬 포인트</button>
+      </div>
+      <div class="info-body">
+        ⚠️ 이 구간은 상대팀·경기 내용에 따라 매번 달라져 고정 콘텐츠로 짤 수 없음 — 아래는 편집 시 최소한으로 확보할 촬영 컷 체크리스트(합쳐서 편집본 약 1분 내외 예상):<br><br>
+        ① 선수 입장 컷 (터널 통과, 라인업)<br>
+        ② 킥오프 순간 컷<br>
+        ③ 응원 전경 컷 (그라지예 골대 뒤 구역)<br>
+        ④ 경기 장면 몇 컷 (하이라이트성, 골 장면이 있으면 최우선)<br>
+        ⑤ 본인 리액션 컷 2~3개 (환호·아쉬움 등 감정 위주)<br>
+        ⑥ 종료 휘슬·결과 확정 순간 컷
+      </div>
+      <div class="info-body">그라운드와 7m 거리라 선수들의 숨소리·괴성까지 들릴 정도로 몰입감이 큽니다. 이 근접감을 살린 리액션 컷이 특히 좋은 소재가 됩니다. 나머지는 현장에서 애드리브로 판단하면 됩니다.</div>
+    </div>
+  </div>
+
+  <!-- STOP 4 -->
+  <div class="sch-block">
+    <div class="sch-time">STOP 4 · 저녁</div>
+    <div class="sch-body">
+      <div class="sch-place">고성동·대구역 인근 — 경기장 바로 근처 상권</div>
+      <div class="sch-lead">철공소 골목이 감성 카페·식당 거리로 변신 중인 동네</div>
+      <div class="btn-row">
+        <button class="info-btn" onclick="toggleInfo(this)">📍 기본정보</button>
+        <button class="info-btn" onclick="toggleInfo(this)">💬 포인트</button>
+        <button class="info-btn" onclick="toggleInfo(this)">📜 이야기</button>
+        <button class="info-btn" onclick="toggleInfo(this)">🎬 촬영포인트</button>
+      </div>
+      <div class="info-body">경기장 인근 고성북로 일대는 낡은 철공소가 있던 골목이 감성적으로 리모델링되며 카페·식당 거리로 뜨고 있다고 알려져 있습니다. 대구역과 도보 1km 거리라 대구역~동성로 방향까지 넓혀서 저녁 상권을 고를 수 있습니다. ⚠️ 구체적 상호 정보는 이번 검색에서 확정하지 못했습니다 — 답사 시 고성북로 골목을 직접 둘러보는 것을 권장합니다.</div>
+      <div class="info-body">번화가 동성로까지 이동하면 선택지가 훨씬 넓어집니다. 경기장 바로 근처에서 가볍게 마무리할지, 동성로까지 이동해 본격적으로 놀지 두 가지 동선을 미리 정해두면 좋습니다.</div>
+      <div class="tip-box">💡 가이드 포인트: "산속 구장에서 도심 구장으로" 옮겨온 이 구단의 서사를, 저녁 자리에서 다시 한 번 짚어주면 하루 전체가 하나로 묶입니다 — 예전 같으면 상상 못 할 "경기 후 도심에서 술 한잔"이 지금은 당연해졌다는 이야기입니다.</div>
+      <div class="info-body"><span style="color:#5FB4E8; font-weight:700;">[야사썰]</span> 고성북로의 옛 철공소 골목이 카페·식당으로 리모델링되며 젊은 인구가 찾는 거리로 뜨고 있다고 전해지나, 구체적으로 어느 정도 규모인지는 확인하지 못했습니다.</div>
+      <div class="info-body">고성동 골목의 신구 대비(낡은 철공소 간판과 새 카페 간판이 공존하는 모습), 경기 직후 팬들이 대구역 방향으로 흩어지는 모습이 좋은 소재입니다.</div>
+    </div>
+  </div>
+
+  <table class="cost-table">
+    <tr><th>항목</th><th>예상 비용(1인)</th></tr>
+    <tr><td>점심 (곱창 또는 서문시장 먹거리)</td><td>15,000~25,000원</td></tr>
+    <tr><td>경기 입장권</td><td>E석 기준 성인 20,000원 내외 — 좌석 등급별 확인</td></tr>
+    <tr><td>구장 내 간식·굿즈(선택)</td><td>5,000~20,000원</td></tr>
+    <tr><td>저녁 (고성동·동성로 인근)</td><td>15,000~30,000원</td></tr>
+  </table>
+
+  <div class="cta-box">
+    <b>🎬 클로징 멘트 (촬영 마무리, 매 영상 반복 사용)</b><br>
+    "오늘은 그라운드와 7m, 대구FC였습니다. 다음 고처사 직관여행은 어디로 갈지, 아래 댓글로 미리 신청받겠습니다 — 구독하고 기다려주세요."<br><br>
+    <b>다음 편 예고 한 줄</b>: "다음은 대전, 야구단으로 넘어가 보겠습니다." (실제로는 완성된 다음 순번 구단명으로 교체)
+  </div>
+
+</div>
+
+<div id="panel-db" class="tab-panel">
+
+  <h2 class="section-h">🗂 구단사 — 국내 최초 시민구단</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>창단 배경과 "대구 이글스" 명칭 논란</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2002 한일월드컵 붐에 힘입어 국내 최초로 시민구단 개념을 도입, 2002.10.9 "(주)대구시민프로축구단"으로 창립 총회를 열었습니다. 2002.11.15~12.24 1차 시민주 공모로 127억 원을 확보, 12.26 연맹 창단 승인, 2003.3.19 창단식을 거행했습니다. 소액주주 비율이 국내 프로구단 중 가장 높습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>창단은 시민들의 자발적 열망이라기보다 월드컵 후 텅 빈 대구월드컵경기장(대구스타디움)을 활용하려는 대구시의 적극적 추진이 더 컸다고 전해집니다. 초기 구단명은 "대구 이글스"로 정해졌으나, 이미 타 구단이 쓰던 이름이고 동물 이름이 촌스럽다는 시민 반대(심지어 한화 이글스 야구팬들까지 항의)로 무산돼 "대구FC"로 최종 확정됐습니다 — 국내 최초로 지역명만으로 구성된 구단명입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>2018년 FA컵 우승 — 창단 첫 트로피</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2018년 창단 첫 FA컵 우승으로 2019 AFC 챔피언스리그 진출권을 확정했습니다 — 대구 연고 프로스포츠단으로는 모처럼의 우승이었습니다.</p></div>
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2019년 신드롬 효과, DGB대구은행파크 개장 효과, 삼성 라이온즈(프로야구) 부진에 따른 반사이익이 겹치며 관중이 전년 대비 2배 이상 증가, K리그 최고 인기 구단으로 떠올랐습니다.</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 마스코트·상징</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority bg">⚪ 배경지식</span>엠블럼 변천사</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>현재 엠블럼의 능금(사과) 잎 모양은 대구FC가 이전 홈구장 대구스타디움을 형상화하는 동시에 대구의 분지 지형을 나타냅니다. 양쪽 11개 능금 잎은 K리그 11번째 참가 구단·11명의 선수를 상징하며, 중앙 숫자 2002는 창단연도입니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>창단 당시 엠블럼 공모전에서 독수리 머리 형상이 1위로 선정됐으나, 구단이 독수리 대신 태양을 형상화한 문양으로 자체 변경해 사용하며 "왜 공모전을 열었냐"는 비아냥을 샀다고 전해집니다. 이 엠블럼은 2012년 시즌 중반까지 쓰이다가, 서포터즈 소모임 "도미네이터" 멤버가 디자인한 현재 엠블럼으로 교체됐습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority bg">⚪ 배경지식</span>마스코트 "빅토"·"리카"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>"빅토"는 빅토행성 왕족 출신 외계인으로, 더 넓은 세상이 궁금해 무작정 지구에 왔다가 우연히 대구FC 마스코트에 합격했다는 설정입니다. "리카"는 사람을 좋아하고 호기심 왕성한 고슴도치 캐릭터입니다.</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 응원문화</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>서포터즈 "그라지예"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>정식 명칭 "대구FC 지지자 연대 그라지예", 2011.12.21 내부 공모로 선정된 이름입니다. 경상도 방언 "그렇게 하지요"와 이탈리아어 "Grazie(감사합니다)"의 발음을 결합한 이중적 의미로, 선수들에게 늘 감사한 마음으로 응원한다는 뜻을 담고 있습니다.</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 라이벌리</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>포항 스틸러스 — "경북 더비"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>대구FC 창단 전부터 포항 스틸러스가 정책적으로 대구 지역 축구단을 후원했고, 포항에서 자란 사람들이 대구로 이주하는 경우도 많아 대구에 포항 팬층이 두터웠다고 전해집니다. 대구FC 창단 이후 지역 팬들을 흡수했지만 최근까지도 두 팀을 모두 좋아하는 팬이 많아 비교적 친밀한 관계가 이어져 왔습니다.</p></div>
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2018년 FA컵 우승과 2019년 신축구장 개장 이후 대구의 경기력·인기가 급상승했고, 2019시즌 포항이 대구와의 4번 맞대결에서 단 1승도 못 거두며(전 경기 무득점) 대구-경북 지역 명문으로서 자존심이 꺾이는 결과가 나왔습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>광주FC — "달빛 더비"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>광주의 창단 첫 경기이자 첫 승 상대가 대구였고, 리그 역사상 첫 강등팀이던 광주를 강등 확정시킨 것도, 5년 뒤 재강등시킨 것도 대구였다고 전해집니다. 평소엔 잠잠하다가도 결정적 순간에 대구가 광주에 일격을 가하는 패턴이 반복되는 매치업으로 알려져 있습니다. 2020시즌에는 대구가 광주 원정에서 4-2, 광주가 대구 원정에서 6-4를 기록하며 양 구단 한 경기 최다골 기록을 주고받은 진풍경도 있었습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority bg">⚪ 배경지식</span>FC서울·수원 삼성·울산 HD FC</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>세 구단과도 관계성이 언급되나, 구체적 형성 배경은 이번 검색으로 확정하지 못했습니다. 2023년 FC서울전 이후 양 팀 팬들 간 버스 앞 충돌이 발생해, 이후 원정팀 버스 이동 동선을 홈 팬 동선과 분리하는 조치가 있었습니다.</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 레전드·인물</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>세징야 — "대팍의 왕"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2016년 대구 입단, 2026년 현재 11번째 시즌을 보내는 원클럽 상징 같은 존재입니다. 2025.8 FC서울전에서 K리그 역대 세 번째(이동국·염기훈에 이어)이자 외국인 최초로 "70-70 클럽"(70골-70도움)에 가입했고, 2026.5.17 김해FC2008전에서는 K리그 사상 최초로 "80-80 클럽"(80골-80도움)을 달성했습니다. EPL에서도 라이언 긱스·웨인 루니·스티븐 제라드 등 단 6명만 도달한 기록입니다. 2018년 코리아컵(당시 FA컵) 우승에도 기여했습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>"대팍의 왕", "대구의 신", "대구의 왕" 등 여러 별명으로 불리며, 홈구장 개장 이후 대구FC 상승세를 상징하는 얼굴로 자리잡았습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority must">🔴 필수</span>조현우 — 구단의 복덩이</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2013~2019년 대구 소속(통산 210경기 출전), 2018년 FA컵 우승 주전 골키퍼였습니다. 구단 최초의 월드컵 국가대표(2018 러시아월드컵, 독일전 선방쇼로 화제)로 기록됐고, 이후 아시안게임 금메달로 병역특례를 얻으며 "구단의 복덩이"로 불렸습니다. 현재는 울산 HD FC로 이적해 주전 골키퍼 겸 국가대표로 활약 중입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>이근호 — "태양의 아들"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2007~2008년, 2021~2023년 두 차례 대구에서 활약했습니다. 첫 입단 시즌 폭발적인 활약(59경기 23골 9도움)으로 이름을 알렸고, 2021년 복귀 후에는 구단 역대 최고 성적(리그 3위)과 ACL 16강 진출에 기여했습니다. 2023시즌을 끝으로 대구에서 현역 은퇴했습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>에드가 — "에장군"</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>2018~2022, 2023~ 소속. 강인한 신체 조건과 헤더 능력으로 상대 수비진을 압도하는 스타일이 특징이며, DGB대구은행파크 개장 첫 홈경기 1호 골의 주인공입니다. 아킬레스건 부상으로 이탈했다가 복귀한 뒤에도 꾸준히 결승골을 터뜨리는 베테랑 공격수로 활약 중입니다.</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-h">🗂 이슈·해프닝</h2>
+
+  <div class="db-item">
+    <div class="db-item-header" onclick="toggleDB(this)"><span><span class="priority nice">🟡 여유시</span>에닝요와 감독 구속 사건</span></div>
+    <div class="db-item-body">
+      <div class="src-row"><span class="src-tag fact">정사</span><p>대구FC 소속이던 에닝요가 전북으로 이적하는 과정에서 연봉 이중계약 등 문제를 제기하며 추운 겨울 시청 앞 1인 시위를 벌였습니다. 이 사안으로 팬들의 지탄을 받던 감독이 있었는데, 그가 시즌 도중 검찰에 구속되는 한국 축구 역사상 최초의 사례가 발생해 여러 면에서 회자되고 있습니다.</p></div>
+      <div class="src-row"><span class="src-tag lore">야사썰</span><p>이 사건은 대구FC 팬들 사이에서 "전설"로 언급되는 사례이나, 감독 개인의 사법 처리와 얽힌 사안이라 여행 콘텐츠에서는 자세히 다루지 않는 것이 적절해 보입니다.</p></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(id){
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+  document.getElementById('panel-'+id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  var tabsEl = document.querySelector('.tabs');
+  window.scrollTo({top: tabsEl.offsetTop, behavior:'smooth'});
+}
+function toggleInfo(btn){
+  var btnRow = btn.parentElement;
+  var buttons = Array.prototype.slice.call(btnRow.querySelectorAll('.info-btn'));
+  var idx = buttons.indexOf(btn);
+  var schBody = btnRow.parentElement;
+  var bodies = schBody.querySelectorAll('.info-body');
+  var target = bodies[idx];
+  var wasOpen = target.classList.contains('open');
+  buttons.forEach(function(b){b.classList.remove('open');});
+  bodies.forEach(function(b){b.classList.remove('open');});
+  if(!wasOpen){
+    btn.classList.add('open');
+    target.classList.add('open');
+  }
+}
+function toggleDB(header){
+  var body = header.nextElementSibling;
+  header.classList.toggle('open');
+  body.classList.toggle('open');
+}
+</script>
+
+</body>
+</html>

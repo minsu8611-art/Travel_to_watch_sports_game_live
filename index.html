@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>고처사 직관여행 — 전체 자료 모음</title>
+<style>
+  :root{
+    --ink:#1A1414; --paper:#FAF5F3; --card:#FFFFFF; --line:#EBD9D6; --muted:#8A6E6A;
+    --gold:#F0B429; --deep:#3B1F5C;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Pretendard','Noto Sans KR',sans-serif; background:var(--paper); color:var(--ink); line-height:1.7;}
+  .hero{
+    background:linear-gradient(160deg, #2A1740, #3B1F5C 55%, #6B3FA0);
+    color:#fff; padding:56px 20px 40px; text-align:center;
+  }
+  .hero-eyebrow{font-size:13px; letter-spacing:4px; color:var(--gold); font-weight:700; margin-bottom:12px;}
+  .hero h1{font-size:28px; font-weight:800; margin-bottom:10px;}
+  .hero p{font-size:14px; color:#E4D5F0;}
+  .wrap{max-width:760px; margin:0 auto; padding:28px 20px 60px;}
+  h2.section-h{font-size:16px; color:var(--deep); margin:32px 0 14px; font-weight:800; display:flex; align-items:center; gap:8px;}
+  h2.section-h:first-child{margin-top:0;}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  @media (max-width:520px){ .grid{grid-template-columns:1fr;} }
+  .card{
+    display:block; background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:16px 18px; text-decoration:none; color:var(--ink); position:relative; overflow:hidden;
+    transition:transform .15s ease;
+  }
+  .card:hover{transform:translateY(-2px); border-color:var(--gold);}
+  .card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--gold);}
+  .card-tag{font-size:11px; font-weight:800; color:var(--gold); letter-spacing:1px; margin-bottom:6px; display:block;}
+  .card-title{font-size:15px; font-weight:800; color:var(--deep); margin-bottom:4px;}
+  .card-sub{font-size:12px; color:var(--muted);}
+  .single{grid-column:1/-1;}
+  .file-list{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:6px 0; overflow:hidden;}
+  .file-row{
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    padding:12px 18px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);
+    font-size:13.5px;
+  }
+  .file-row:last-child{border-bottom:none;}
+  .file-row:hover{background:var(--paper);}
+  .file-name{font-weight:700;}
+  .file-desc{color:var(--muted); font-size:12px;}
+  .file-arrow{color:var(--gold); font-weight:800; flex-shrink:0;}
+  .note-box{
+    background:#FFF6E5; border:1px solid var(--gold); border-radius:10px;
+    padding:14px 16px; font-size:13px; margin:24px 0; color:#6B5A0E;
+  }
+  .note-box b{color:#8A6100;}
+  footer{text-align:center; padding:30px 20px; color:var(--muted); font-size:12px;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">고처사 직관여행 시리즈</div>
+  <h1>전체 자료 모음</h1>
+  <p>축구 7종목 · 야구 1종목 · 참고자료 · 지도용 CSV — 이 폴더 안에서 전부 열립니다</p>
+</div>
+
+<div class="wrap">
+
+  <div class="note-box">
+    <b>⚠️ 사용법</b> — 이 index.html과 아래 링크된 파일들을 <b>같은 폴더</b>에 함께 넣어두셔야 링크가 정상 작동합니다. 폴더째로 저장해서 여시면 됩니다.
+  </div>
+
+  <h2 class="section-h">⚽ 축구 (K리그)</h2>
+  <div class="grid">
+    <a class="card" href="직관여행_축구여행_FC안양.html">
+      <span class="card-tag">K리그2</span>
+      <div class="card-title">FC안양</div>
+      <div class="card-sub">안양종합운동장 · 연고이전 서사</div>
+    </a>
+    <a class="card" href="직관여행_축구여행_FC서울.html">
+      <span class="card-tag">K리그1</span>
+      <div class="card-title">FC서울</div>
+      <div class="card-sub">서울월드컵경기장 · 하드웨어 최강</div>
+    </a>
+    <a class="card" href="직관여행_축구여행_울산HDFC.html">
+      <span class="card-tag">K리그1</span>
+      <div class="card-title">울산 HD FC</div>
+      <div class="card-sub">문수경기장 · 왕조 서사</div>
+    </a>
+    <a class="card" href="직관여행_축구여행_인천유나이티드.html">
+      <span class="card-tag">K리그1</span>
+      <div class="card-title">인천 유나이티드</div>
+      <div class="card-sub">숭의아레나 · 생존왕</div>
+    </a>
+    <a class="card" href="직관여행_축구여행_전북현대모터스.html">
+      <span class="card-tag">K리그1</span>
+      <div class="card-title">전북 현대 모터스</div>
+      <div class="card-sub">전주성 · K리그 최다우승</div>
+    </a>
+    <a class="card" href="직관여행_축구여행_대구FC.html">
+      <span class="card-tag">K리그1</span>
+      <div class="card-title">대구FC</div>
+      <div class="card-sub">대구iM뱅크파크 · 대팍</div>
+    </a>
+    <a class="card single" href="직관여행_축구여행_부산아이파크.html">
+      <span class="card-tag">K리그2</span>
+      <div class="card-title">부산 아이파크</div>
+      <div class="card-sub">구덕운동장 · 명가의 자존심</div>
+    </a>
+  </div>
+
+  <h2 class="section-h">⚾ 야구 (KBO)</h2>
+  <div class="grid">
+    <a class="card single" href="직관여행_야구여행_한화이글스.html">
+      <span class="card-tag">KBO</span>
+      <div class="card-title">한화 이글스</div>
+      <div class="card-sub">대전한화생명볼파크 · 39년 만의 새 둥지</div>
+    </a>
+  </div>
+
+  <h2 class="section-h">📋 참고자료</h2>
+  <div class="file-list">
+    <a class="file-row" href="국내프로스포츠_구단_홈구장_정리.md">
+      <div><div class="file-name">국내프로스포츠 구단·홈구장 정리</div><div class="file-desc">K리그 1~4부·KBO·V리그·KBL·WKBL 전 구단 정리</div></div>
+      <span class="file-arrow">→</span>
+    </a>
+  </div>
+
+  <h2 class="section-h">🗺 구글 마이맵용 CSV (9개)</h2>
+  <div class="file-list">
+    <a class="file-row" href="1_K리그1.csv"><div><div class="file-name">1_K리그1.csv</div><div class="file-desc">12개 구단 홈구장</div></div><span class="file-arrow">→</span></a>
+    <a class="file-row" href="2_K리그2.csv"><div><div class="file-name">2_K리그2.csv</div><div class="file-desc">17개 구단 홈구장</div></div><span class="file-arrow">→</span></a>
+    <a class="file-row" href="3_K3리그.csv"><div><div class="file-name">3_K3리그.csv</div><div class="file-desc">14개 구단 홈구장</div></div><span class="file-arrow">→</span></a>
+    <a class="file-row" href="4_K4리그.csv"><div><div class="file-name">4_K4리그.csv</div><div class="file-desc">13개 구단 홈구장</div></div><span class="file-arrow">→</span></a>
+    <a class="file-row" href="5_KBO_1군.csv"><div><div class="file-name">5_KBO_1군.csv</div><div class="file-desc">10개 구단 홈구장</div></div><span class="file-arrow">→</span></a>
+    <a class="file-row" href="6_KBO_2군.csv"><div><div class="file-name">6_KBO_2군.csv</div><div class="file-desc">10개 구단 홈구장</div></div><span class="file-arrow">→</span></a>
+    <a class="file-row" href="7_V리그.csv"><div><div class="file-name">7_V리그.csv</div><div class="file-desc">남녀부 14개 구단 홈구장</div></div><span class="file-arrow">→</span></a>
+    <a class="file-row" href="8_KBL.csv"><div><div class="file-name">8_KBL.csv</div><div class="file-desc">10개 구단 홈구장</div></div><span class="file-arrow">→</span></a>
+    <a class="file-row" href="9_WKBL.csv"><div><div class="file-name">9_WKBL.csv</div><div class="file-desc">6개 구단 홈구장</div></div><span class="file-arrow">→</span></a>
+  </div>
+
+  <div class="note-box">
+    <b>📌 새 대화 이어갈 때 참고</b><br>
+    · 작업지침(2탭 구조 / 정사·야사썰 2단계 태그 / STOP1~4 원칙 / DB 6개 카테고리)은 부산아이파크·FC안양 이후 정립된 최신 기준입니다.<br>
+    · FC안양은 촬영대본 탭을 삭제해 다른 7개 파일과 동일한 2탭(일정/콘텐츠DB) 구조입니다.<br>
+    · 레전드·인물 보강은 계속 진행 중 — 이번에 못 채운 인물/구단이 있으면 이어서 요청하면 됩니다.
+  </div>
+
+</div>
+
+<footer>고처사 직관여행 시리즈 · 여행바구니</footer>
+
+</body>
+</html>
